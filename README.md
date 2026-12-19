@@ -84,6 +84,7 @@ With this on, all phones share one set of data, so data files aren't needed.
 ## 3. Put the website online
 
 The website is a set of plain files (`index.html`, `css/` and `js/`), so any free static host works:
+- **Cloudflare (recommended, no bandwidth limit)**: Workers & Pages → Create → connect the GitHub repo. Leave the build command empty and keep the deploy command `npx wrangler deploy`. The settings are in `wrangler.jsonc`, and `.assetsignore` lists the files that are not put online. Every `git push` updates the site.
 - **Netlify Drop** (easiest): go to https://app.netlify.com/drop and drag the project folder onto it. You get a link to share with staff.
 - **GitHub Pages**: upload the folder to a GitHub repository, then turn on Settings → Pages.
 

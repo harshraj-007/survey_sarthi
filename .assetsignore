@@ -1,0 +1,9 @@
+# files in the repository that should NOT be put on the website
+.git
+.gitignore
+.assetsignore
+.claude
+.DS_Store
+wrangler.jsonc
+apps-script
+README.md

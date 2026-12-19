@@ -1,0 +1,8 @@
+// Cloudflare settings: the whole site is plain files, served as-is (no build step).
+{
+  "name": "survey-sarthi",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}
