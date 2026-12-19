@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <!-- After changing any file, raise EVERY ?v= number in this file (also sw.js?v=) so phones load the new version. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f5e4b">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="સર્વે">
+  <title>સર્વે પોર્ટલ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+  <header class="topbar" id="topbar" hidden>
+    <div class="topbar-inner">
+      <a class="brand" href="#/home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-text">
+          <strong id="orgName"></strong>
+          <small id="appName"></small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button class="sync-pill" id="syncPill" hidden></button>
+        <button class="lang-toggle" id="langToggle" type="button"></button>
+        <button class="user-chip" id="userChip" type="button"></button>
+      </div>
+    </div>
+    <nav class="mainnav" id="mainnav"></nav>
+  </header>
+
+  <div class="demo-banner" id="demoBanner" hidden></div>
+  <main id="app" class="container"></main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button class="icon-btn" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+  <div class="viz-tip" id="vizTip" hidden></div>
+
+  <script src="js/config.js?v=6"></script>
+  <script src="js/i18n.js?v=6"></script>
+  <script src="js/api.js?v=6"></script>
+  <script src="js/ai.js?v=6"></script>
+  <script src="js/analytics.js?v=6"></script>
+  <script src="js/export.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
+  <script>
+    // offline copy of the app (opens without internet); keep its ?v= equal to the others
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js?v=6');
+  </script>
+</body>
+</html>

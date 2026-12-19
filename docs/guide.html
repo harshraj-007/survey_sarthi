@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sarthi Survey Portal – Guide</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: -apple-system, "Helvetica Neue", "Noto Sans Gujarati", "Gujarati Sangam MN", sans-serif; color: #1f2a27; font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 24pt; margin: 0 0 4px; color: #0f5e4b; letter-spacing: -.3px; }
+  h2 { font-size: 14pt; color: #0f5e4b; margin: 20px 0 6px; padding-bottom: 4px; border-bottom: 2px solid #e4ded0; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; }
+  p { margin: 4px 0 8px; }
+  ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .gu { font-family: "Noto Sans Gujarati", "Gujarati Sangam MN", "Gujarati MT", sans-serif; }
+  .cover { background: #0f5e4b; color: #fff; border-radius: 12px; padding: 22px 24px; margin-bottom: 14px; }
+  .cover h1 { color: #fff; }
+  .cover .sub { opacity: .85; font-size: 11pt; }
+  .cover .tag { display: inline-block; background: #d9771e; color: #fff; border-radius: 99px; padding: 2px 10px; font-size: 9pt; margin-top: 10px; }
+  .grid2 { break-inside: avoid; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .box { border: 1px solid #e4ded0; border-radius: 10px; padding: 10px 12px; background: #fbfaf6; break-inside: avoid; }
+  .box h3 { margin-top: 0; }
+  .note { border-left: 4px solid #d9771e; background: #fdf3e9; padding: 8px 12px; border-radius: 0 8px 8px 0; margin: 8px 0; break-inside: avoid; }
+  .ok { border-left-color: #1f8a5b; background: #eaf6ef; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.5pt; break-inside: auto; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 7px; border-bottom: 1px solid #e4ded0; }
+  th { background: #f1ede3; font-weight: 600; }
+  tr { break-inside: avoid; }
+  code { font-family: Menlo, monospace; font-size: 8.8pt; background: #f1ede3; padding: 1px 4px; border-radius: 4px; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 28px; margin: 6px 0; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: #0f5e4b; color: #fff; font-size: 9pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .pb { break-before: page; }
+  .muted { color: #6b746f; }
+  .small { font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Sarthi Survey Portal</h1>
+  <div class="sub"><span class="gu">સર્વે પોર્ટલ · સારથી ગોધર</span> &nbsp;—&nbsp; how it works, how to use it, and how to put it online</div>
+  <span class="tag">Quick guide · December 2026</span>
+</div>
+
+<h2>1. What it is, at a glance</h2>
+<p>A website, similar to Google Forms, where <b>staff fill in surveys themselves</b> during field visits instead of on paper. Every response is tagged with its <b>village</b> and, for family surveys, the <b>family / clan</b>, so the two can be compared in the analytics.</p>
+<div class="grid2">
+  <div class="box"><h3>What staff can do</h3><ul>
+    <li>Sign in with their own login</li>
+    <li>Fill any active survey, even with <b>no internet</b></li>
+    <li>See their own responses</li>
+    <li>Copy data out for Google Sheets</li>
+    <li>Switch between <span class="gu">ગુજરાતી</span> and English at any time</li></ul></div>
+  <div class="box"><h3>What admins can also do</h3><ul>
+    <li>Create and edit surveys (also with AI)</li>
+    <li>Manage villages, clans and staff logins</li>
+    <li>See everyone's responses and the full analytics</li>
+    <li>Delete surveys and responses</li>
+    <li>Send data files to set up new phones</li></ul></div>
+</div>
+<div class="note"><b>No server, no cost.</b> The site is a set of plain files. Data is saved <b>inside each phone's browser</b>, and you move it into Google Sheets by <b>copy &amp; paste</b> from the Export page. A direct Google Sheets link (Apps Script) is also possible, but it is optional.</div>
+
+<h2>2. First start</h2>
+<ol class="steps">
+  <li>Open the site and sign in as <code>admin</code> / <code>admin123</code>. <b>Change this password straight away</b> (tap your name at the top right → Change password).</li>
+  <li><b>Villages &amp; Clans:</b> add one per line. To add the English name too, write it after a comma: <span class="gu">ગોધર</span>, Godhar.</li>
+  <li><b>Staff:</b> create a login for each staff member (username, password of at least 6 characters, role, mobile).</li>
+  <li><b>Surveys:</b> create your first survey (see section 3).</li>
+  <li>Give staff the link. On each phone: browser menu → <b>Add to Home screen</b>, so it opens like an app.</li>
+</ol>
+
+<h2>3. Creating a survey</h2>
+<div style="break-inside: avoid"><h3>Choose the survey type first</h3>
+<table>
+  <tr><th style="width:22%">Type</th><th>Use it for</th><th style="width:34%">What the form asks for</th></tr>
+  <tr><td><b>Family / clan</b></td><td>House-to-house surveys: one response per family (benefits, documents, income…)</td><td>Village + clan + head of family. The last village stays selected, which saves time when going house to house.</td></tr>
+  <tr><td><b>Village</b></td><td>One response per village (roads, school, water, anganwadi…)</td><td>Village + the person giving the information (e.g. Sarpanch). No clan field.</td></tr>
+</table></div>
+<h3>Then add questions</h3>
+<ul>
+  <li>Question types: short text, paragraph, number, date, phone, yes/no, single choice, multiple choice (checkboxes), dropdown.</li>
+  <li>For each question you can add an <b>English version</b> of the question and its options. When the app is in English, staff see the English text, but answers are always <b>saved in Gujarati</b>, so data from both languages stays together.</li>
+  <li>Use ↑ ↓ to reorder, ⧉ to copy and 🗑 to delete a question. Tick <b>Required</b> for questions that must be answered.</li>
+  <li><b>Target villages</b>: leave empty for all villages, or tick only the villages where this survey applies.</li>
+  <li>A <b>closed</b> survey stays in the reports but can no longer be filled in.</li>
+</ul>
+
+<h3>Writing questions with AI ✨</h3>
+<ol class="steps">
+  <li>Press <b>✨ Questions with AI</b> in the survey editor and type the topic (e.g. "widow pension eligibility"), the number of questions and the language.</li>
+  <li>Press <b>📋 Copy instruction</b> and paste it into ChatGPT, Gemini or Claude (the buttons open them).</li>
+  <li>Copy the AI's whole answer and paste it back into the box. A preview shows the questions that were found. Press <b>Add these questions to the survey</b>, and they become fillable fields.</li>
+</ol>
+<p class="small muted">You can also type questions by hand in the box: a numbered list, options on lines starting with "-", a type in [brackets] and * for required. Always check the AI's questions before saving.</p>
+
+<h2>4. Filling a survey in the field</h2>
+<ul>
+  <li><b>Fill survey</b> → choose the survey → choose the village (and clan) → answer → <b>Submit</b>.</li>
+  <li>Missing required answers are highlighted, and the form scrolls to the first one.</li>
+  <li>Switching language in the middle of a form <b>keeps everything already typed</b>.</li>
+  <li><b>No internet?</b> The app still opens (after it has been opened once with internet) and saves responses on the phone. The orange pill at the top shows how many are waiting. If the Google Sheets link is turned on, they are sent automatically when the signal returns.</li>
+</ul>
+
+<h2>5. Responses and analytics</h2>
+<div class="grid2">
+  <div class="box"><h3>Responses</h3><ul>
+    <li>A table of all answers, filtered by survey and village, with search</li>
+    <li>👁 opens a single response. Admins can delete with 🗑.</li>
+    <li>⬇ Export downloads a CSV file</li>
+    <li>The screen shows 500 rows. The CSV has all of them.</li></ul></div>
+  <div class="box"><h3>Analytics</h3><ul>
+    <li>Filters: survey, village, clan, date range</li>
+    <li>Totals, responses by village, by clan, over time and by staff member</li>
+    <li><b>Compare by</b>: pick a question and see its answers village by village or clan by clan (a heat table, downloadable as CSV)</li>
+    <li>A chart for each question. Hover or tap a chart for exact numbers.</li></ul></div>
+</div>
+<p class="small muted">For village surveys, the clan filter and clan charts are hidden automatically.</p>
+
+<h2>6. Getting data into Google Sheets (Export page)</h2>
+<ol class="steps">
+  <li>Open <b>Export</b> and choose the survey.</li>
+  <li>Choose the <b>layout</b>:<br>
+    • <b>One row per family</b>: easy to read, one column per question.<br>
+    • <b>One row per answer</b>: best for Google Sheets pivot tables and comparisons.</li>
+  <li>Choose the sheet language (Gujarati or English).</li>
+  <li>Press <b>📋 Copy for Google Sheets</b>, open your Google Sheet, click cell <b>A1</b> and paste (Ctrl+V / ⌘V). Every answer lands in its own cell.</li>
+  <li>Next time, tick <b>Only new responses</b> and untick the header row. Then paste below the last row, so nothing is copied twice.</li>
+</ol>
+<div class="note">Tip: keep one Google Sheet tab per survey. Text that starts with = + − @ is pasted as plain text, so a typed answer can never act as a formula.</div>
+
+<h2>7. Moving data between phones (data files)</h2>
+<p>Because data lives on each phone, the admin collects it with <b>data files</b>:</p>
+<ul>
+  <li><b>Staff → admin:</b> on the Export page, a staff member taps <b>⬇ Download data file</b> and sends it (e.g. by WhatsApp). The admin taps <b>⬆ Load a data file</b>, and the responses are merged in. Loading the same file twice does not create duplicates.</li>
+  <li><b>Admin → new phone:</b> the admin downloads a file with <b>surveys, villages, clans and staff logins</b>, without responses. On the new phone, the login screen has <b>📂 Set up this phone from a data file</b>. The staff member then signs in with their own login.</li>
+  <li>Data files contain staff logins (passwords only in scrambled form) and survey answers. <b>Share them only within the team.</b></li>
+</ul>
+<div class="note"><b>Make it a habit:</b> staff send their data file at the end of every field day. It is both the collection step and the backup. If a phone is lost or reset, only data not yet sent is lost.</div>
+
+<h2>8. Gujarati and English</h2>
+<ul>
+  <li>The 🌐 button at the top switches the whole app. The choice is remembered on that phone.</li>
+  <li>Survey names, questions, options, villages, clans and staff names can each have an English version. Where none is entered, the Gujarati text is shown.</li>
+  <li>All saved answers stay in Gujarati, so reports never split one answer into two languages.</li>
+</ul>
+
+<h2>9. How the code is organised</h2>
+<p class="small muted">Plain HTML, CSS and JavaScript with no build step and no outside libraries. You edit a file, upload it, and it is live.</p>
+<table>
+  <tr><th style="width:28%">File</th><th>What it does</th></tr>
+  <tr><td><code>index.html</code></td><td>The page frame. Loads every file below. Holds the <code>?v=</code> version numbers.</td></tr>
+  <tr><td><code>js/config.js</code></td><td>Settings: organisation name, default language, optional Google Apps Script link (<code>API_URL</code>).</td></tr>
+  <tr><td><code>js/i18n.js</code></td><td>Every Gujarati and English text in the app, plus language helpers.</td></tr>
+  <tr><td><code>js/api.js</code></td><td>Data layer: on-phone storage (IndexedDB), the optional Google link, the offline queue and login checks.</td></tr>
+  <tr><td><code>js/app.js</code></td><td>All screens: login, home, survey editor, fill form, responses, villages &amp; clans, staff.</td></tr>
+  <tr><td><code>js/ai.js</code></td><td>Builds the AI prompt and turns the pasted AI answer into questions.</td></tr>
+  <tr><td><code>js/analytics.js</code></td><td>The analytics screen and its charts (drawn in plain HTML/SVG).</td></tr>
+  <tr><td><code>js/export.js</code></td><td>The Export page: Google Sheets copy, CSV and data files.</td></tr>
+  <tr><td><code>css/style.css</code></td><td>Look and layout, phone-first.</td></tr>
+  <tr><td><code>sw.js</code>, <code>manifest.json</code>, <code>icons/</code></td><td>Offline copy of the app, and the "install as app" icon.</td></tr>
+  <tr><td><code>apps-script/Code.gs</code></td><td>Optional: the Google Sheets backend, if a direct link is wanted later.</td></tr>
+</table>
+
+<h2>10. Review before release: what was checked and fixed</h2>
+<table>
+  <tr><th style="width:34%">Problem found</th><th>Fix</th></tr>
+  <tr><td>Browser storage (localStorage) holds only about 5 MB, enough for a few thousand responses. When full, saving would fail.</td><td>Moved to <b>IndexedDB</b> (hundreds of MB). Existing data moves over automatically (tested with your data). If saving ever fails, a clear message appears.</td></tr>
+  <tr><td>The app needed internet to open, so it was useless in a village with no signal.</td><td>Added an <b>offline copy</b> (service worker). Tested by switching the server off: the app opened and saved a response.</td></tr>
+  <tr><td>A tampered data file could inject harmful code through its ids.</td><td>Ids are now checked when saving, submitting and loading files. Bad records are skipped.</td></tr>
+  <tr><td>A CSV answer starting with "=" could act as a spreadsheet formula.</td><td>Such text is now saved as plain text (already done for the copy to Sheets).</td></tr>
+  <tr><td>Renaming a village or clan left old responses under the old name.</td><td>A rename now updates old responses and the survey village lists (also in the Google backend).</td></tr>
+  <tr><td>A closed survey could still be opened and filled from an old link.</td><td>Closed surveys now show a "survey is closed" message.</td></tr>
+  <tr><td>Old login sessions piled up forever.</td><td>Sessions older than 30 days are removed.</td></tr>
+  <tr><td>The responses table silently showed only 500 rows.</td><td>It now says so and points to the CSV for all rows.</td></tr>
+</table>
+<div class="note ok">After the fixes, every screen was opened in both languages with no errors, the offline test passed, and your existing surveys and response were kept.</div>
+
+<h2>11. Putting it online</h2>
+<h3>Option A: GitHub Pages (recommended if you are using git)</h3>
+<ol class="steps">
+  <li>Create a repository on GitHub (it can be private if you have a paid plan; public repos are free for Pages).</li>
+  <li>Push the project folder. The <code>.gitignore</code> already keeps out data files, CSVs and local settings.</li>
+  <li>In the repository: <b>Settings → Pages → Deploy from branch → main / (root)</b>. After a minute you get a link such as <code>https://&lt;name&gt;.github.io/&lt;repo&gt;/</code>.</li>
+</ol>
+<h3>Option B: Netlify Drop (no git needed)</h3>
+<p>Go to app.netlify.com/drop and drag the project folder onto the page. You get a link at once.</p>
+<h3>Every time you change something</h3>
+<ul>
+  <li>Raise <b>every</b> <code>?v=</code> number in <code>index.html</code> (including <code>sw.js?v=</code>), e.g. 6 → 7. Otherwise phones keep the old copy.</li>
+  <li>If you add a new <code>.js</code> file, also add it to the <code>FILES</code> list in <code>sw.js</code>.</li>
+</ul>
+<div class="note">The offline feature works only on <b>https</b> links (GitHub Pages and Netlify are https) or on localhost.</div>
+
+<h2>12. Limits to keep in mind</h2>
+<ul>
+  <li><b>Data lives on each phone</b> until it is sent as a data file or pasted into Sheets. A lost or reset phone loses unsent responses, so send files daily.</li>
+  <li><b>iPhone / Safari</b> may delete a site's saved data if the site isn't opened for about 7 days. Installing it to the Home screen avoids this.</li>
+  <li>The login protects against casual use of a shared phone, but someone who has the unlocked phone and technical skill could read the stored data. <b>Keep phones locked with a PIN.</b></li>
+  <li>A response deleted by the admin comes back if an older data file that still contains it is loaded again.</li>
+  <li>Analytics run inside the browser and stay quick up to roughly 20,000–30,000 responses.</li>
+</ul>
+
+<p class="small muted" style="margin-top:18px">Full technical notes: README.md in the project folder.</p>
+</body>
+</html>

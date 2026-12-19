@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+# local editor / Claude preview settings
+.claude/
+.vscode/
+# data files exported from the app (they contain staff logins and survey answers)
+sarthi-data-*.json
+*.csv
