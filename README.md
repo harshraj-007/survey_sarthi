@@ -175,3 +175,4 @@ If you add a new `.js` file, also add it to the `FILES` list at the top of `sw.j
 3. **નિકાસ (Sheets)** પાનું ખોલો → "Google Sheets માટે કૉપી કરો" → Google Sheet માં A1 પર ક્લિક કરીને Ctrl+V.
 4. સ્ટાફ પોતાની **ડેટા ફાઇલ** WhatsApp થી એડમિનને મોકલે; એડમિન "ડેટા ફાઇલ લોડ કરો" થી બધું ભેગું કરે.
 5. નવો સર્વે કે સ્ટાફ ઉમેર્યા પછી એડમિન પોતાની ડેટા ફાઇલ ("જવાબો સાથે" ની નિશાની કાઢીને) સ્ટાફને મોકલે.
+# survey_sarthi
