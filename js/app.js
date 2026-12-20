@@ -709,6 +709,7 @@ function openUserMenu() {
       <div class="form-msg" id="pwMsg" role="alert" hidden></div>
       <button class="btn primary">${t('save')}</button>
     </form>
+    <a class="btn block" href="docs/Sarthi-Survey-Tutorial.pdf" target="_blank" rel="noopener" style="margin-bottom:.6rem">📘 ${t('tutorial')}</a>
     <button class="btn danger block" id="doLogout">⎋ ${t('logout')}</button></div>`);
   const f = $('#pwForm'), msg = $('#pwMsg');
   // show the problem inside the form, next to the boxes (a toast at the bottom is easy to miss)

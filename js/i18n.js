@@ -5,7 +5,7 @@ const I18N = {
     langSwitch: 'English',
     // nav
     home: 'મુખ્ય પાનું', surveys: 'સર્વે', fillSurvey: 'સર્વે ભરો', responses: 'જવાબો', analytics: 'વિશ્લેષણ',
-    masters: 'ગામ અને કુટુંબ', staff: 'સ્ટાફ', logout: 'બહાર નીકળો', changePassword: 'પાસવર્ડ બદલો',
+    masters: 'ગામ અને કુટુંબ', staff: 'સ્ટાફ', logout: 'બહાર નીકળો', tutorial: 'ઉપયોગ માર્ગદર્શિકા (PDF)', changePassword: 'પાસવર્ડ બદલો',
     // login
     login: 'સ્ટાફ લોગિન', loginSub: 'તમારું વપરાશકર્તા નામ અને પાસવર્ડ દાખલ કરો',
     username: 'વપરાશકર્તા નામ', password: 'પાસવર્ડ', signIn: 'પ્રવેશ કરો', signingIn: 'પ્રવેશ થઈ રહ્યો છે...',
@@ -137,7 +137,7 @@ const I18N = {
     appName: 'Survey Portal',
     langSwitch: 'ગુજરાતી',
     home: 'Home', surveys: 'Surveys', fillSurvey: 'Fill survey', responses: 'Responses', analytics: 'Analytics',
-    masters: 'Villages & Clans', staff: 'Staff', logout: 'Log out', changePassword: 'Change password',
+    masters: 'Villages & Clans', staff: 'Staff', logout: 'Log out', tutorial: 'How to use – tutorial (PDF)', changePassword: 'Change password',
     login: 'Staff login', loginSub: 'Enter your username and password',
     username: 'Username', password: 'Password', signIn: 'Sign in', signingIn: 'Signing in...',
     demoMode: 'Demo mode: data is saved only in this browser. Set API_URL in js/config.js to connect Google Sheets.',

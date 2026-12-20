@@ -26,6 +26,7 @@ self.addEventListener('fetch', e => {
   const sameOrigin = url.origin === self.location.origin;
   const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!sameOrigin && !isFont) return; // e.g. Google Apps Script calls go straight to the network
+  if (url.pathname.includes('/docs/')) return; // the tutorial PDF opens straight from the network, never as the app
 
   // Pages: try the network first (to get updates), fall back to the saved copy when offline.
   if (req.mode === 'navigate') {
