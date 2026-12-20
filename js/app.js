@@ -76,8 +76,12 @@ async function bootstrap() {
 function renderShell() {
   const logged = !!State.user;
   $('#topbar').hidden = !logged;
-  $('#demoBanner').hidden = !API.isDemo();
-  $('#demoBanner').textContent = (APP_CONFIG.SAMPLE_DATA ? t('demoMode') : '💾 ' + t('localMode'));
+  const pwWarn = logged && State.user.defaultPassword;
+  const banner = $('#demoBanner');
+  banner.hidden = !(API.isDemo() || pwWarn);
+  banner.classList.toggle('warn', !!pwWarn);
+  banner.textContent = pwWarn ? t('defaultPwWarn') : (APP_CONFIG.SAMPLE_DATA ? t('demoMode') : '💾 ' + t('localMode'));
+  banner.onclick = pwWarn ? openUserMenu : null;
   $('#orgName').textContent = APP_CONFIG.ORG_NAME[Lang.current] || APP_CONFIG.ORG_NAME.en;
   $('#appName').textContent = t('appName');
   document.title = t('appName') + ' · ' + (APP_CONFIG.ORG_NAME[Lang.current] || '');
@@ -697,7 +701,11 @@ function openUserMenu() {
     if (nw !== f.nw2.value) { say(t('pwMismatch')); return f.nw2.focus(); }
     if (nw === old) { say(t('pwSame')); return f.nw.focus(); }
     const btn = f.querySelector('button.primary'); btn.disabled = true;
-    try { await API.call('changePassword', { oldPassword: old, newPassword: nw }); closeModal(); toast(t('passwordChanged'), 'success'); }
+    try {
+      await API.call('changePassword', { oldPassword: old, newPassword: nw });
+      State.user.defaultPassword = false; renderShell();
+      closeModal(); toast(t('passwordChanged'), 'success');
+    }
     catch (err) {
       btn.disabled = false;
       if (err && err.code === 'AUTH') return handleError(err);

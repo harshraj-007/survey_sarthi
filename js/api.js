@@ -1,7 +1,8 @@
 /*
  * Data layer.
- *  - REMOTE mode: talks to the Google Apps Script web app (apps-script/Code.gs) which stores everything in Google Sheets.
- *  - DEMO mode (no API_URL): same API, stored in this browser's localStorage, with sample data.
+ *  - SERVER mode (API_URL = '/api', the default): talks to the Cloudflare Worker in worker/, one shared
+ *    database for all browsers and phones. (API_URL may also be a Google Apps Script web app URL.)
+ *  - ON-DEVICE mode (API_URL = ''): same API, stored in this browser only (IndexedDB).
  *  - Offline queue: if a submission fails because there is no internet, it is kept on the device and sent later.
  */
 class ApiError extends Error {
@@ -50,7 +51,7 @@ const RemoteBackend = {
       throw new ApiError('NETWORK');
     }
     let data;
-    try { data = await res.json(); } catch { throw new ApiError('SERVER', 'Invalid server response'); }
+    try { data = await res.json(); } catch { throw new ApiError(res.status >= 500 || res.status === 0 ? 'NETWORK' : 'SERVER', 'Invalid server response'); }
     if (!data.ok) throw new ApiError(data.code || 'SERVER', data.error);
     return data.data;
   }
@@ -92,6 +93,11 @@ const IDB = {
 /** Only plain ids are accepted (they are placed inside HTML attributes). */
 const ID_RE = /^[A-Za-z0-9_-]{1,80}$/;
 const USER_RE = /^[a-z0-9._-]{1,40}$/;
+
+/** Data saved in this browser by the old on-device mode (used to move it to the server). */
+async function readOldDeviceData() {
+  try { return IDB.available() ? await IDB.get('svp_demo_db_v2') : null; } catch { return null; }
+}
 
 const LocalBackend = (() => {
   const KEY = 'svp_demo_db_v2';

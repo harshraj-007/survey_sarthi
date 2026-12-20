@@ -17,26 +17,26 @@ Gujarati is the default language, and there is an English switch on every screen
 - **Google Sheets by copy & paste.** The **Export** page copies responses in a ready format.
   Paste them into any Google Sheet and every answer lands in its own cell. Only new responses are copied each time.
   This needs no Google permissions or setup.
-- **Data files.** Without a server, each phone keeps its own data. Staff send a data file to the admin by WhatsApp or email,
-  and the admin loads it to combine everyone's responses. The same response is never added twice.
+- **One shared database.** Logins, surveys, villages, clans and responses are kept on the server (Cloudflare),
+  so every browser and phone sees the same data. Staff sign in anywhere with their own login.
 - **Analytics.** Totals, responses by village, by clan, by staff and by day, a chart for each question, and a **comparison table** (for example, "Ration card type × Village"). You can export it to CSV.
-- **Works without internet** while filling surveys. Data is saved on the phone.
+- **Works without internet** while filling surveys. Responses wait on the phone and are sent automatically when the signal returns.
 - **Responses screen.** Search, filter, view one response, and download a CSV that opens in Excel with Gujarati intact.
 
 ---
 
 ## 1. Start using it
 
-1. Put the website online (see section 3), or run it on a computer:
+1. Put the website online (see section 3), or run it on a computer (needs Node.js, nothing to install):
    ```bash
-   python3 -m http.server 8765
+   node dev/server.mjs
    ```
-   Then open http://localhost:8765
+   Then open http://localhost:8765. The local copy keeps its data in `dev/data.json`.
 2. Sign in as **admin / admin123** and **change the password** right away (click your name at the top right).
 3. Add your villages and clans (**ગામ અને કુટુંબ**), your staff logins (**સ્ટાફ**) and a survey (**સર્વે**).
 
-Want to try it with made-up data first? Set `SAMPLE_DATA: true` in `js/config.js` on a fresh browser.
-This adds a sample survey with 64 answers and the extra login `staff1` / `staff123`.
+A brand-new database always starts with just the login **admin / admin123**. Until it is changed, a red bar
+reminds the admin to change it, because anyone who knows the link could try that password.
 
 ## 2. Getting the data into Google Sheets (Export page)
 
@@ -53,18 +53,15 @@ This adds a sample survey with 64 answers and the extra login `staff1` / `staff1
 
 **Download CSV** gives the same table as a file, for Excel or for *File → Import* in Google Sheets.
 
-### Working with several staff phones
+### Backups and old data
 
-Each phone (or computer) keeps its own data in its browser.
-- **Staff → Admin:** on the Export page, staff press **⬇ Download data file** and send it to the admin.
-  The admin presses **⬆ Load a data file** for each one.
-  The admin's device then has everyone's responses for analytics and for copying to Sheets.
-- **Admin → Staff (new surveys and logins):** the admin unticks *with responses*, downloads their data file
-  and sends it to staff. On a new phone, staff tap **📂 Set up this phone from a data file** on the login
-  screen, then sign in with their own username.
-- The data file contains staff logins, with passwords in scrambled form only. Share it only within your team.
-- ⚠️ Staff should **not clear the browser's data** (history, site data) on their phone until they have sent their
-  data file to the admin. Otherwise their responses are lost.
+All staff phones share the server's data, so there is nothing to collect by hand.
+- **Backup:** on the Export page, the admin presses **⬇ Download backup file** now and then and keeps the file safe.
+  **⬆ Add a data file to the server** loads a backup or an old data file back in. Nothing is added twice, and
+  existing logins on the server are never overwritten by a file.
+- **Data from before the server:** if a browser still holds data from the old "on this device" version,
+  the admin's Export page shows **☁️ Send this data to the server**. Open the site in that browser, sign in as admin and press it.
+- Backup files contain staff logins (passwords in scrambled form only) and survey answers. Keep them private.
 
 ### Optional: automatic Google Sheets connection
 
@@ -78,15 +75,21 @@ with no copy and paste. Google sometimes blocks this ("app not verified"), which
 4. Click **Deploy → New deployment → Web app** (Execute as: **Me**, Who has access: **Anyone**) and copy the URL.
 5. Paste the URL into `API_URL` in `js/config.js`.
 
-With this on, all phones share one set of data, so data files aren't needed.
+This replaces the Cloudflare database: set `API_URL` back to `'/api'` to use Cloudflare again.
 </details>
 
 ## 3. Put the website online
 
-The website is a set of plain files (`index.html`, `css/` and `js/`), so any free static host works:
-- **Cloudflare (recommended, no bandwidth limit)**: Workers & Pages → Create → connect the GitHub repo. Leave the build command empty and keep the deploy command `npx wrangler deploy`. The settings are in `wrangler.jsonc`, and `.assetsignore` lists the files that are not put online. Every `git push` updates the site.
-- **Netlify Drop** (easiest): go to https://app.netlify.com/drop and drag the project folder onto it. You get a link to share with staff.
-- **GitHub Pages**: upload the folder to a GitHub repository, then turn on Settings → Pages.
+Use **Cloudflare** (free). It hosts both the website and the shared database:
+Workers & Pages → Create → connect the GitHub repo. Leave the build command empty and keep the deploy command
+`npx wrangler deploy`. Every `git push` updates the site.
+- `wrangler.jsonc` holds the settings: the website files, the `/api` Worker (`worker/index.js`) and its database
+  (one Durable Object with SQLite storage, included in the free plan).
+- `.assetsignore` lists the repository files that are not put online.
+- The data lives in Cloudflare, not in GitHub, and a new deploy never erases it.
+
+Plain static hosts (Netlify Drop, GitHub Pages) can't run the `/api` part. There, set `API_URL: ''` in `js/config.js`
+to fall back to the old mode, where each browser keeps its own separate data.
 
 On a phone, staff can open the link and choose **"Add to Home screen"** so it works like an app.
 
@@ -134,13 +137,12 @@ Notes:
 ## Works without internet / install as an app
 
 - Once a phone has opened the site one time, it keeps a copy of the app (`sw.js`, a "service worker").
-  After that, the app **opens and works with no internet**, and responses are saved on the phone.
-  This needs the site to be on **https** (Netlify and GitHub Pages are), or on `localhost`.
+  After that, the app **opens with no internet** and shows the surveys from the last time it was online.
+  Filled forms wait on the phone (the orange "pending" pill) and are sent automatically when the signal returns.
+  This needs the site to be on **https** (Cloudflare is), or on `localhost`.
 - On the phone, use the browser menu → **"Add to Home screen" / "Install app"** to get an app icon.
-- Data is kept in the browser's IndexedDB storage, which holds hundreds of MB (thousands of responses).
-  The app also asks the browser to keep it permanently.
-- ⚠️ **iPhone / Safari:** Safari may delete a website's saved data if the site is not opened for about
-  7 days. Installing it to the Home screen avoids this. Either way, ask staff to send their data file regularly.
+- Staff need to sign in once while online. After that they stay signed in for 30 days.
+- ⚠️ Responses that are still "pending" exist only on that phone. Don't clear the browser's data before they are sent.
 
 ## Updating the website
 
@@ -150,30 +152,31 @@ If you add a new `.js` file, also add it to the `FILES` list at the top of `sw.j
 
 ## Security notes
 
-- **No-server mode:** logins stop casual use of a shared phone, but the data sits inside that phone's browser.
-  Anyone who can unlock the phone and knows browser developer tools could read it. Keep phones locked with a PIN.
-- Passwords are stored only as salted SHA-256 hashes, never in plain text, and data files carry only these hashes.
-  Data files still contain survey answers, so share them only within your team.
-- Data loaded from a file is checked: records with unexpected ids or formats are skipped.
+- **Change admin123 straight away.** The link is public, and the first password is written in this README.
+- Every request is checked on the server: staff can't open admin actions, and a login locks for 10 minutes after
+  8 wrong passwords. Changing a password signs that person out on their other devices.
+- Passwords are stored only as salted SHA-256 hashes, never in plain text. Backup files carry only these hashes,
+  but they still contain survey answers, so keep them private.
+- Everything sent to the server is checked and trimmed. Records with unexpected ids or formats are refused.
 - Text starting with `=`, `+`, `-` or `@` is exported as plain text, so it can't run as a spreadsheet formula.
 - Renaming a village or clan also updates its existing responses.
-- Deleted responses come back if an older data file that still contains them is loaded again.
+- Deleted responses come back if an older backup file that still contains them is loaded again.
 
 ## Limits to know
 
 - Google Apps Script is free but not instant: each save takes about 1–3 seconds.
   It works well for a few staff and tens of thousands of responses.
 - The analytics screen loads all responses into the browser. That's fine up to about 20–30 thousand.
-- Without the automatic connection, data lives in each phone's browser. Send data files to the admin regularly
-  (for example, at the end of every field day) as a backup.
+- Cloudflare's free plan allows about 100,000 requests a day and 5 GB of stored data, which is far more than a
+  team of field staff needs.
 
 ---
 
 ### ગુજરાતીમાં ટૂંકમાં
 
-1. વેબસાઇટ Netlify / GitHub Pages પર મૂકો અને લિંક સ્ટાફને મોકલો.
-2. `admin` / `admin123` થી લોગિન કરો, પાસવર્ડ બદલો, પછી ગામો, કુટુંબ, સ્ટાફ અને સર્વે ઉમેરો.
+1. વેબસાઇટ Cloudflare પર મૂકો અને લિંક સ્ટાફને મોકલો. બધો ડેટા સર્વર પર એક જગ્યાએ સચવાય છે – કોઈ પણ ફોન કે બ્રાઉઝરથી એ જ ડેટા દેખાય.
+2. `admin` / `admin123` થી લોગિન કરો અને **તરત પાસવર્ડ બદલો**, પછી ગામો, કુટુંબ, સ્ટાફ અને સર્વે ઉમેરો.
 3. **નિકાસ (Sheets)** પાનું ખોલો → "Google Sheets માટે કૉપી કરો" → Google Sheet માં A1 પર ક્લિક કરીને Ctrl+V.
-4. સ્ટાફ પોતાની **ડેટા ફાઇલ** WhatsApp થી એડમિનને મોકલે; એડમિન "ડેટા ફાઇલ લોડ કરો" થી બધું ભેગું કરે.
-5. નવો સર્વે કે સ્ટાફ ઉમેર્યા પછી એડમિન પોતાની ડેટા ફાઇલ ("જવાબો સાથે" ની નિશાની કાઢીને) સ્ટાફને મોકલે.
+4. ઇન્ટરનેટ ન હોય તો પણ સર્વે ભરી શકાય; નેટ આવતાં જવાબો આપોઆપ સર્વર પર જાય.
+5. એડમિન ક્યારેક **બેકઅપ ફાઇલ** ડાઉનલોડ કરીને સાચવી રાખે.
 # survey_sarthi

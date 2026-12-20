@@ -149,6 +149,17 @@ const ExportView = {
           <label class="btn primary">${t('loadData')}<input type="file" id="dLoad" accept=".json,application/json" hidden></label>
         </div>
         <div class="hint">🔒 ${t('dataFileWarn')}</div>
+      </div>` : ''}
+      ${!API.isDemo() && State.isAdmin() ? `<div class="card">
+        <h3>${t('backupTitle')}</h3>
+        <p class="muted small">${t('backupSub')}</p>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="dResp" checked> ${t('includeResponses')}</label>
+          <button class="btn" id="dDown">${t('downloadBackup')}</button>
+          <label class="btn">${t('restoreBackup')}<input type="file" id="dLoad" accept=".json,application/json" hidden></label>
+        </div>
+        <div id="oldData"></div>
+        <div class="hint">🔒 ${t('dataFileWarn')}</div>
       </div>` : ''}`;
 
     $$('[data-e]', app).forEach(el => el.onchange = () => {
@@ -192,6 +203,20 @@ const ExportView = {
         a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       } catch (e) { handleError(e); }
     };
+    const oldBox = $('#oldData');
+    if (oldBox && !localStorage.getItem('svp_old_sent')) readOldDeviceData().then(old => {
+      if (!old || !((old.surveys || []).length || (old.responses || []).length)) return;
+      oldBox.innerHTML = `<div class="note" style="margin-top:.8rem">${t('oldDataFound', { s: (old.surveys || []).length, r: (old.responses || []).length, u: (old.staff || []).length })}
+        <div style="margin-top:.5rem"><button class="btn primary sm" id="oldSend">${t('oldDataBtn')}</button></div></div>`;
+      $('#oldSend').onclick = async () => {
+        try {
+          const res = await API.call('importAll', { data: { ...old, app: 'sarthi-survey', version: 1 } });
+          localStorage.setItem('svp_old_sent', new Date().toISOString());
+          toast(t('oldDataDone') + ' – ' + t('importDone', { r: res.responses, s: res.surveys, u: res.staff, v: res.places }), 'success');
+          await bootstrap(); AnalyticsView.stale = true; this.render(app);
+        } catch (e) { handleError(e); }
+      };
+    });
     const load = $('#dLoad');
     if (load) load.onchange = async () => {
       const res = await importDataFile(load.files[0]);

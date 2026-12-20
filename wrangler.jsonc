@@ -1,9 +1,19 @@
-// Cloudflare settings: the whole site is plain files, served as-is (no build step).
+// Cloudflare settings. The website files are served as-is; requests to /api go to worker/index.js,
+// which keeps all data in one Durable Object with its own SQLite database (free plan).
 {
   "name": "survey-sarthi",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true, // keep the public https://survey-sarthi.<account>.workers.dev link switched on
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "STORE", "class_name": "SurveyStore" }]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["SurveyStore"] }
+  ]
 }

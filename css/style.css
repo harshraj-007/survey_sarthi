@@ -74,6 +74,8 @@ p { margin: 0 0 .75rem; }
 .mainnav a.active { color: #fff; border-bottom-color: var(--accent); font-weight: 600; }
 
 .demo-banner { background: var(--accent-soft); color: #7a4510; border-bottom: 1px solid #efd5b4; padding: .5rem 1rem; text-align: center; font-size: .88rem; }
+.demo-banner.warn { background: #fdecea; color: #9b1c12; border-bottom-color: #f5c2bd; font-weight: 600; cursor: pointer; }
+.note { background: var(--accent-soft); border: 1px solid #efd5b4; border-radius: 10px; padding: .7rem .9rem; font-size: .9rem; }
 
 /* ---------- Generic ---------- */
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }

@@ -6,3 +6,6 @@
 # data files exported from the app (they contain staff logins and survey answers)
 sarthi-data-*.json
 *.csv
+# local test server data
+dev/data.json
+dev/data.json.tmp
