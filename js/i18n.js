@@ -80,7 +80,9 @@ const I18N = {
     // staff
     staffSub: 'સ્ટાફ સભ્યોના લોગિન બનાવો અને સંભાળો', addStaff: '+ સ્ટાફ ઉમેરો', editStaff: 'સ્ટાફ ફેરફાર',
     newPassword: 'નવો પાસવર્ડ', passwordKeep: 'બદલવો ન હોય તો ખાલી રાખો', isActive: 'લોગિન ચાલુ',
-    oldPassword: 'જૂનો પાસવર્ડ', passwordChanged: 'પાસવર્ડ બદલાઈ ગયો', mobile: 'મોબાઇલ',
+    confirmPassword: 'નવો પાસવર્ડ ફરીથી લખો', pwMismatch: 'બંને નવા પાસવર્ડ સરખા નથી', pwSame: 'નવો પાસવર્ડ જૂના કરતાં અલગ રાખો',
+    e_BAD_OLD_PASSWORD: 'હાલનો પાસવર્ડ ખોટો છે', showPassword: 'પાસવર્ડ બતાવો',
+    oldPassword: 'હાલનો પાસવર્ડ', passwordChanged: 'પાસવર્ડ બદલાઈ ગયો', mobile: 'મોબાઇલ',
     you: '(તમે)', inactive: 'બંધ', pwMin: 'પાસવર્ડ ઓછામાં ઓછા 6 અક્ષરનો રાખો',
     // errors
     e_AUTH: 'લોગિન સમાપ્ત થયું, ફરી પ્રવેશ કરો', e_BAD_LOGIN: 'વપરાશકર્તા નામ અથવા પાસવર્ડ ખોટો છે', e_FORBIDDEN: 'આ કામ માટે પરવાનગી નથી',
@@ -188,6 +190,8 @@ const I18N = {
     enHint: 'English text is shown when the app is switched to English. If left empty, the Gujarati text is shown.',
     staffSub: 'Create and manage staff logins', addStaff: '+ Add staff', editStaff: 'Edit staff',
     newPassword: 'New password', passwordKeep: 'Leave empty to keep current password', isActive: 'Login enabled',
+    confirmPassword: 'Type the new password again', pwMismatch: 'The two new passwords do not match', pwSame: 'The new password must be different from the current one',
+    e_BAD_OLD_PASSWORD: 'Current password is wrong', showPassword: 'Show passwords',
     oldPassword: 'Current password', passwordChanged: 'Password changed', mobile: 'Mobile',
     you: '(you)', inactive: 'Disabled', pwMin: 'Password must be at least 6 characters',
     e_AUTH: 'Session expired, please sign in again', e_BAD_LOGIN: 'Wrong username or password', e_FORBIDDEN: 'You do not have permission for this',

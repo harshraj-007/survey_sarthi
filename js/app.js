@@ -678,15 +678,32 @@ function openUserMenu() {
     <form id="pwForm" class="card stack" style="box-shadow:none">
       <strong>${t('changePassword')}</strong>
       <label class="field"><span class="lbl small">${t('oldPassword')}</span><input type="password" name="old" required autocomplete="current-password"></label>
-      <label class="field"><span class="lbl small">${t('newPassword')}</span><input type="password" name="nw" required autocomplete="new-password"></label>
-      <button class="btn">${t('save')}</button>
+      <label class="field"><span class="lbl small">${t('newPassword')}</span><input type="password" name="nw" required minlength="6" autocomplete="new-password"><div class="hint">${t('pwMin')}</div></label>
+      <label class="field"><span class="lbl small">${t('confirmPassword')}</span><input type="password" name="nw2" required autocomplete="new-password"></label>
+      <label class="check small"><input type="checkbox" id="pwShow"> 👁 ${t('showPassword')}</label>
+      <div class="form-msg" id="pwMsg" role="alert" hidden></div>
+      <button class="btn primary">${t('save')}</button>
     </form>
     <button class="btn danger block" id="doLogout">⎋ ${t('logout')}</button></div>`);
-  $('#pwForm').onsubmit = async e => {
+  const f = $('#pwForm'), msg = $('#pwMsg');
+  // show the problem inside the form, next to the boxes (a toast at the bottom is easy to miss)
+  const say = (text) => { msg.textContent = text; msg.hidden = !text; };
+  $('#pwShow').onchange = e => ['old', 'nw', 'nw2'].forEach(n => { f[n].type = e.target.checked ? 'text' : 'password'; });
+  f.oninput = () => say('');
+  f.onsubmit = async e => {
     e.preventDefault();
-    if (e.target.nw.value.length < 6) return toast(t('pwMin'), 'error');
-    try { await API.call('changePassword', { oldPassword: e.target.old.value, newPassword: e.target.nw.value }); closeModal(); toast(t('passwordChanged'), 'success'); }
-    catch (err) { handleError(err); }
+    const old = f.old.value, nw = f.nw.value;
+    if (nw.length < 6) { say(t('pwMin')); return f.nw.focus(); }
+    if (nw !== f.nw2.value) { say(t('pwMismatch')); return f.nw2.focus(); }
+    if (nw === old) { say(t('pwSame')); return f.nw.focus(); }
+    const btn = f.querySelector('button.primary'); btn.disabled = true;
+    try { await API.call('changePassword', { oldPassword: old, newPassword: nw }); closeModal(); toast(t('passwordChanged'), 'success'); }
+    catch (err) {
+      btn.disabled = false;
+      if (err && err.code === 'AUTH') return handleError(err);
+      say(t('e_' + (err && err.code)) !== 'e_' + (err && err.code) ? t('e_' + err.code) : t('error'));
+      if (err && err.code === 'BAD_OLD_PASSWORD') { f.old.value = ''; f.old.focus(); }
+    }
   };
   $('#doLogout').onclick = async () => {
     await trySync(true);

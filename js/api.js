@@ -341,7 +341,8 @@ const LocalBackend = (() => {
     },
     async changePassword(p, token) {
       const u = auth(token);
-      if (u.hash !== await sha256(u.salt + p.oldPassword)) err('BAD_LOGIN');
+      if (u.hash !== await sha256(u.salt + p.oldPassword)) err('BAD_OLD_PASSWORD');
+      if (!p.newPassword || String(p.newPassword).length < 6) err('VALIDATION');
       u.hash = await sha256(u.salt + p.newPassword);
       u.updatedAt = new Date().toISOString();
       return true;

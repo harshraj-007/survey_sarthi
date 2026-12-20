@@ -239,7 +239,7 @@ const ACTIONS = {
 
   changePassword(p, token) {
     const u = auth_(token);
-    if (u.hash !== hash_(u.salt + p.oldPassword)) throw err_('BAD_LOGIN');
+    if (u.hash !== hash_(u.salt + p.oldPassword)) throw err_('BAD_OLD_PASSWORD');
     if (!p.newPassword || String(p.newPassword).length < 6) throw err_('VALIDATION');
     return withLock_(() => { update_('Staff', 'username', u.username, { hash: hash_(u.salt + p.newPassword) }); return true; });
   }
