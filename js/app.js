@@ -241,9 +241,30 @@ async function renderSurveys(app) {
     catch (e) { handleError(e); }
   });
   $$('[data-del]', app).forEach(b => b.onclick = async () => {
-    if (!confirm(t('confirmDelete') + '\n' + sTitle(State.surveys.find(x => x.id === b.dataset.del)))) return;
-    try { await API.call('deleteSurvey', { id: b.dataset.del }); await bootstrap(); renderSurveys(app); toast(t('deleted')); AnalyticsView.stale = true; }
-    catch (e) { handleError(e); }
+    // Deleting a survey also deletes all its responses for good, so the admin must first check
+    // that the Google Sheet holds the same number of responses, and type that number to confirm.
+    try { await bootstrap(); } catch (e) { return handleError(e); }
+    const s = State.surveys.find(x => x.id === b.dataset.del);
+    if (!s) return;
+    const n = State.counts[s.id] || 0;
+    openModal(t('delSurveyTitle'), `<form id="delForm" class="stack">
+      <div class="note"><b>${esc(sTitle(s))}</b><br>${t('delSurveyCount', { n })}</div>
+      <p class="small" style="margin:0">${t('delSurveyWarn')}</p>
+      <ol class="small" style="margin:0;padding-left:1.2rem;line-height:1.7">
+        <li>${t('delSurveyStep1')}</li><li>${t('delSurveyStep2', { n })}</li><li>${t('delSurveyStep3')}</li></ol>
+      <label class="field"><span class="lbl small">${t('delSurveyType', { n })}</span><input type="text" name="cnt" inputmode="numeric" autocomplete="off"></label>
+      <div class="row"><span class="spacer"></span><button type="button" class="btn ghost" onclick="closeModal()">${t('cancel')}</button>
+        <button class="btn danger" id="delGo" disabled>🗑 ${t('delSurveyBtn')}</button></div></form>`);
+    const f = $('#delForm'), go = $('#delGo');
+    f.cnt.oninput = () => { go.disabled = f.cnt.value.trim() !== String(n); };
+    f.cnt.focus();
+    f.onsubmit = async e => {
+      e.preventDefault();
+      if (f.cnt.value.trim() !== String(n)) return;
+      go.disabled = true;
+      try { await API.call('deleteSurvey', { id: s.id }); closeModal(); await bootstrap(); renderSurveys(app); toast(t('deleted')); AnalyticsView.stale = true; }
+      catch (err) { go.disabled = false; handleError(err); }
+    };
   });
 }
 

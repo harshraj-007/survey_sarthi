@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<title>સર્વે પોર્ટલ – ઉપયોગ માર્ગદર્શિકા / Survey Portal Tutorial</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Noto Sans Gujarati", "Gujarati Sangam MN", -apple-system, "Helvetica Neue", sans-serif; color: #1f2a27; font-size: 11pt; line-height: 1.5; margin: 0; }
+  .en { color: #5d6863; font-size: 9pt; line-height: 1.4; font-family: -apple-system, "Helvetica Neue", sans-serif; display: block; margin-top: 1px; }
+  h1 { font-size: 23pt; margin: 0 0 2px; color: #fff; }
+  h2 { font-size: 16pt; color: #0f5e4b; margin: 0 0 4px; }
+  h3 { font-size: 12.5pt; margin: 14px 0 4px; color: #0f5e4b; break-after: avoid; }
+  h2 .en, h3 .en { display: inline; font-size: 10pt; font-weight: 500; margin-left: 6px; }
+  p { margin: 3px 0 7px; }
+  ul, ol { margin: 3px 0 8px; padding-left: 20px; }
+  li { margin: 3px 0; }
+  code { font-family: Menlo, monospace; font-size: 9.5pt; background: #f1ede3; padding: 1px 5px; border-radius: 4px; }
+  .cover { background: #0f5e4b; color: #fff; border-radius: 14px; padding: 22px 24px; margin-bottom: 14px; }
+  .cover .sub { opacity: .9; font-size: 12pt; }
+  .cover .en { color: #cfe3dc; font-size: 10pt; }
+  .toc { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 10px 0 4px; }
+  .toc div { border: 1px solid #e4ded0; border-radius: 10px; padding: 10px 12px; background: #fbfaf6; }
+  .toc b { color: #0f5e4b; font-size: 12pt; }
+  .part { background: #e8f1ed; border-left: 6px solid #0f5e4b; border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 4px 0 10px; break-after: avoid; }
+  .part.admin { background: #fdf3e9; border-left-color: #d9771e; }
+  .part.admin h2 { color: #a4560f; }
+  .step { display: grid; margin-bottom: 8px; grid-template-columns: 1fr 140px; gap: 14px; align-items: start; margin: 10px 0 14px; break-inside: avoid; }
+  .step.wide { grid-template-columns: 1fr; }
+  .step img { width: 100%; border-radius: 10px; border: 1px solid #d8d2c4; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .step.wide img { max-height: 66mm; width: auto; max-width: 100%; display: block; margin: 6px auto 0; }
+  .num { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: #0f5e4b; color: #fff; font-weight: 700; font-size: 10.5pt; align-items: center; justify-content: center; margin-right: 6px; vertical-align: 1px; }
+  .admin .num, .num.o { background: #d9771e; }
+  .tip { background: #f1f7f4; border: 1px solid #cfe3dc; border-radius: 10px; padding: 8px 12px; margin: 8px 0; break-inside: avoid; }
+  .warn { background: #fdecea; border: 2px solid #e8867c; border-radius: 12px; padding: 12px 14px; margin: 10px 0; break-inside: avoid; }
+  .warn h3 { color: #9b1c12; margin-top: 0; }
+  .note { background: #fdf3e9; border: 2px solid #efc38f; border-radius: 12px; padding: 12px 14px; margin: 10px 0; break-inside: avoid; }
+  .note h3 { color: #a4560f; margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 10pt; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border: 1px solid #d8d2c4; }
+  th { background: #f1ede3; }
+  td.blank { height: 26px; }
+  .pb { break-before: page; }
+  .small { font-size: 9.5pt; }
+  .muted { color: #6b746f; }
+  .big { font-size: 13pt; font-weight: 700; }
+  .center { text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="cover">
+  <h1>સર્વે પોર્ટલ – ઉપયોગ માર્ગદર્શિકા</h1>
+  <div class="sub">સારથી ગોધર · સ્ટાફ અને એડમિન માટે પગલાં-દર-પગલાં સમજૂતી</div>
+  <span class="en">Survey Portal tutorial · Sarthi Godhar · step-by-step guide for staff and admins</span>
+</div>
+
+<p>આ પુસ્તિકામાં ત્રણ ભાગ છે. <b>સ્ટાફ</b> માટે ભાગ ક પૂરતો છે. <b>એડમિન</b> એ ત્રણેય ભાગ વાંચવા.
+<span class="en">This booklet has three parts. Staff only need Part A. Admins should read all three.</span></p>
+<div class="toc">
+  <div><b>ભાગ ક · સ્ટાફ</b><br>લોગિન, સર્વે ભરવો, ઇન્ટરનેટ વગર કામ<span class="en">Part A · Staff: sign in, fill surveys, work without internet</span></div>
+  <div><b>ભાગ ખ · એડમિન</b><br>ગામ, સ્ટાફ, સર્વે બનાવવો, Google Sheets<span class="en">Part B · Admin: villages, staff, surveys, Google Sheets</span></div>
+  <div><b>ભાગ ગ · જરૂરી નોંધ</b><br>જવાબોની ગણતરી, લોગિનની નોંધ<span class="en">Part C · Important notes: counting entries, keeping logins safe</span></div>
+</div>
+<p class="small muted">ચિત્રોમાંના નામ અને જવાબો ફક્ત ઉદાહરણ છે. <span class="en" style="display:inline">Names and answers in the pictures are examples only.</span></p>
+
+<!-- ================= PART A: STAFF ================= -->
+<div class="part">
+  <h2>ભાગ ક · સ્ટાફ માટે <span class="en">Part A · For staff</span></h2>
+</div>
+
+<div class="step">
+  <div>
+    <h3><span class="num">1</span>લોગિન કરો <span class="en">Sign in</span></h3>
+    <ul>
+      <li>એડમિને આપેલી વેબસાઇટની લિંક ફોનમાં ખોલો.<span class="en">Open the website link the admin gave you.</span></li>
+      <li><b>વપરાશકર્તા નામ</b> અને <b>પાસવર્ડ</b> લખો, પછી <b>પ્રવેશ કરો</b> દબાવો.<span class="en">Type your username and password, then press Sign in.</span></li>
+      <li>ઉપર જમણે <b>🌐 English</b> બટનથી ભાષા બદલી શકાય.<span class="en">The 🌐 English button at the top right switches the language.</span></li>
+      <li>પહેલી વાર લોગિન કરવા ઇન્ટરનેટ જોઈએ. પછી 30 દિવસ સુધી લોગિન રહેશે.<span class="en">The first sign-in needs internet. After that you stay signed in for 30 days.</span></li>
+    </ul>
+    <div class="tip">📲 <b>એપની જેમ વાપરો:</b> બ્રાઉઝરના મેનુ (⋮) માં <b>Add to Home screen / હોમ સ્ક્રીન પર ઉમેરો</b> દબાવો. ફોનમાં એપનું ચિહ્ન આવી જશે.
+      <span class="en">Use it like an app: in the browser menu (⋮) choose "Add to Home screen". An app icon appears on the phone.</span></div>
+  </div>
+  <img src="tutorial-img/s1-login.jpg" alt="Login screen">
+</div>
+
+<div class="step">
+  <div>
+    <h3><span class="num">2</span>મુખ્ય પાનું <span class="en">Home screen</span></h3>
+    <p>ઉપરની પટ્ટીમાં પાનાં છે:<span class="en">The bar at the top has these pages:</span></p>
+    <ul>
+      <li><b>સર્વે ભરો</b> – નવો જવાબ ભરવા.<span class="en">Fill survey: enter a new response.</span></li>
+      <li><b>જવાબો</b> – તમે ભરેલા જવાબો જોવા.<span class="en">Responses: see the responses you filled.</span></li>
+      <li><b>વિશ્લેષણ</b> – ગામ અને કુટુંબ પ્રમાણે આંકડા.<span class="en">Analytics: numbers by village and family.</span></li>
+      <li>તમારું નામ (ઉપર જમણે) દબાવીને પાસવર્ડ બદલી શકો અને બહાર નીકળી શકો.<span class="en">Tap your name (top right) to change your password or sign out.</span></li>
+    </ul>
+  </div>
+  <img src="tutorial-img/s2-home.jpg" alt="Home screen">
+</div>
+
+<div class="step">
+  <div>
+    <h3><span class="num">3</span>સર્વે ભરો – કુટુંબની વિગત <span class="en">Fill a survey: family details</span></h3>
+    <ol>
+      <li><b>સર્વે ભરો</b> દબાવો અને સર્વે પસંદ કરો.<span class="en">Press Fill survey and choose the survey.</span></li>
+      <li><b>ગામ</b> પસંદ કરો. ઘર-ઘર સર્વેમાં છેલ્લું ગામ પસંદ રહે છે, દર વખતે ફરી પસંદ કરવું ન પડે.<span class="en">Choose the village. In house-to-house surveys the last village stays selected.</span></li>
+      <li><b>કુટુંબ / અટક</b> યાદીમાંથી પસંદ કરો. યાદીમાં ન હોય તો નવું નામ લખી દો.<span class="en">Choose the family / clan from the list, or type a new name.</span></li>
+      <li><b>કુટુંબના વડાનું નામ</b> લખો.<span class="en">Type the name of the head of the family.</span></li>
+    </ol>
+    <p class="small">🏘️ <b>ગામની માહિતીવાળા સર્વે</b>માં કુટુંબ પૂછાતું નથી – ફક્ત ગામ અને માહિતી આપનાર (જેમ કે સરપંચ).
+      <span class="en">Village surveys don't ask for the family, only the village and the person giving the information (e.g. the Sarpanch).</span></p>
+  </div>
+  <img src="tutorial-img/s3-form-top.jpg" alt="Survey form, family details">
+</div>
+
+<div class="step">
+  <div>
+    <h3><span class="num">4</span>પ્રશ્નોના જવાબ આપો <span class="en">Answer the questions</span></h3>
+    <ul>
+      <li><span style="color:#c0392b"><b>*</b></span> વાળા પ્રશ્નો <b>ફરજિયાત</b> છે.<span class="en">Questions with * must be answered.</span></li>
+      <li>⭕ ગોળ ખાનું = <b>એક</b> જ જવાબ. ☑️ ચોરસ ખાનું = <b>એકથી વધુ</b> જવાબ.<span class="en">Round button = one answer. Square box = you can tick several.</span></li>
+      <li>ભૂલ થાય તો બીજો વિકલ્પ દબાવો – જવાબ બદલાઈ જશે.<span class="en">Made a mistake? Tap another option to change it.</span></li>
+      <li>વચ્ચે ભાષા બદલો તો પણ ભરેલું ભૂંસાતું નથી.<span class="en">Switching language halfway keeps everything you typed.</span></li>
+    </ul>
+  </div>
+  <img src="tutorial-img/s4-form-questions.jpg" alt="Survey questions">
+</div>
+
+<div class="step">
+  <div>
+    <h3><span class="num">5</span>જમા કરો <span class="en">Submit</span></h3>
+    <ul>
+      <li>નીચે <b>✔ જમા કરો</b> દબાવો.<span class="en">Press ✔ Submit at the bottom.</span></li>
+      <li>કોઈ ફરજિયાત જવાબ બાકી હોય તો એ પ્રશ્ન લાલ થશે અને ફોન ત્યાં લઈ જશે.<span class="en">If a required answer is missing, that question turns red and the page jumps to it.</span></li>
+      <li>✅ <b>"જવાબ સફળતાપૂર્વક જમા થયો!"</b> દેખાય એટલે કામ પૂરું.<span class="en">When you see "Response submitted successfully!", it is saved.</span></li>
+      <li><b>આ જ ગામમાં બીજું કુટુંબ ભરો</b> દબાવીને આગળનું ઘર ભરો.<span class="en">Press "Fill another family in this village" for the next house.</span></li>
+    </ul>
+  </div>
+  <img src="tutorial-img/s6-success.jpg" alt="Success message">
+</div>
+
+<div class="step">
+  <div>
+    <h3><span class="num">6</span>ઇન્ટરનેટ ન હોય ત્યારે <span class="en">When there is no internet</span></h3>
+    <ul>
+      <li>ચિંતા નહીં – <b>સર્વે ભરવાનું ચાલુ રાખો.</b> જવાબ ફોનમાં સચવાય છે.<span class="en">No problem: keep filling. Responses are kept on the phone.</span></li>
+      <li>ઉપર નારંગી પટ્ટી દેખાશે: <b>"⟳ 2 જવાબ મોકલવાના બાકી"</b>.<span class="en">An orange pill shows how many are waiting to be sent.</span></li>
+      <li>નેટ આવતાં જવાબો <b>આપોઆપ</b> મોકલાઈ જશે. તરત મોકલવા નારંગી પટ્ટી દબાવો.<span class="en">They are sent automatically when the signal returns. Tap the pill to send them straight away.</span></li>
+    </ul>
+    <div class="warn" style="margin-top:6px"><b>⚠️ નારંગી પટ્ટી દેખાય ત્યાં સુધી:</b> બ્રાઉઝરનો ડેટા/હિસ્ટરી ભૂંસશો નહીં, ફોન રીસેટ કરશો નહીં, અને લોગઆઉટ ન કરો. નહીં તો એ જવાબો ગુમ થઈ જશે.
+      <span class="en">While the orange pill shows: do not clear the browser's data or history, do not reset the phone, and do not sign out. Otherwise those responses are lost.</span></div>
+  </div>
+  <div><img src="tutorial-img/s7-pending.png" alt="Responses waiting to be sent"><p class="small muted center" style="margin-top:4px">નારંગી પટ્ટી = મોકલવાના બાકી<span class="en">Orange pill = waiting to send</span></p></div>
+</div>
+
+<div class="step">
+  <div>
+    <h3><span class="num">7</span>તમારા જવાબો જુઓ <span class="en">See your responses</span></h3>
+    <ul>
+      <li><b>જવાબો</b> પાનામાં તમે ભરેલા બધા જવાબો દેખાય છે. સર્વે, ગામ કે નામથી શોધી શકાય.<span class="en">The Responses page lists everything you filled. Filter by survey or village, or search by name.</span></li>
+      <li>👁 દબાવીને એક જવાબ પૂરો જોઈ શકાય.<span class="en">Tap 👁 to see one full response.</span></li>
+      <li>જમા થયેલો જવાબ <b>સુધારી શકાતો નથી</b>. ભૂલ થઈ હોય તો એડમિનને કહો – એ ખોટો જવાબ કાઢીને તમે ફરી ભરી શકો.<span class="en">A submitted response can't be edited. If it is wrong, tell the admin. They delete it and you fill it again.</span></li>
+    </ul>
+  </div>
+  <img src="tutorial-img/s8-responses.png" alt="Responses page">
+</div>
+
+<div class="tip">
+  <p class="big">✅ સ્ટાફ માટે ટૂંકા નિયમ <span class="en" style="display:inline">Short rules for staff</span></p>
+  <ul>
+    <li>પોતાનો પાસવર્ડ <b>કોઈને ન આપો</b>, અને બીજાના લોગિનથી ભરશો નહીં – દરેક જવાબમાં "ભરનાર"નું નામ સચવાય છે.<span class="en">Never share your password or use someone else's login. Every response records who filled it.</span></li>
+      <li>પાસવર્ડ ભૂલી જાવ તો <b>એડમિનને કહો</b> – એ નવો પાસવર્ડ આપશે.<span class="en">Forgot your password? Ask the admin for a new one.</span></li>
+      <li>બીજાનો ફોન વાપર્યો હોય તો કામ પછી <b>બહાર નીકળો</b> (નારંગી પટ્ટી ન હોય ત્યારે).<span class="en">On a shared phone, sign out when you are done, once the orange pill has gone.</span></li>
+      <li>સાંજે નેટ હોય ત્યાં એપ એક વાર ખોલો, જેથી બાકી જવાબો મોકલાઈ જાય.<span class="en">Open the app once each evening where there is signal, so waiting responses are sent.</span></li>
+  </ul>
+</div>
+
+<!-- ================= PART B: ADMIN ================= -->
+<div class="part admin pb">
+  <h2>ભાગ ખ · એડમિન માટે <span class="en">Part B · For admins</span></h2>
+  <p class="small" style="margin:0">એડમિનને સ્ટાફ જેવું બધું ઉપરાંત: <b>નિકાસ (Sheets)</b>, <b>ગામ અને કુટુંબ</b>, <b>સ્ટાફ</b> પાનાં મળે છે. કમ્પ્યુટર પર વાપરવું સરળ છે.
+    <span class="en">Admins get everything staff have, plus the Export, Villages &amp; Clans and Staff pages. A computer is easiest for this work.</span></p>
+</div>
+
+<div class="step wide admin">
+  <div>
+    <h3><span class="num">1</span>પહેલું લોગિન અને પાસવર્ડ બદલો <span class="en">First sign-in and change the password</span></h3>
+    <p>નવા ડેટાબેઝમાં લોગિન <code>admin</code> / <code>admin123</code> છે. લાલ પટ્ટી યાદ અપાવે છે – <b>તરત બદલો.</b> લાલ પટ્ટી દબાવો (અથવા ઉપર જમણે નામ), હાલનો પાસવર્ડ અને નવો પાસવર્ડ બે વાર લખી <b>સાચવો</b>. નવો પાસવર્ડ ભાગ ગ પ્રમાણે નોંધી રાખો.
+      <span class="en">A new database starts with admin / admin123. The red bar reminds you to change it straight away: click it (or your name at the top right), type the current password and the new one twice, and Save. Record the new password as described in Part C.</span></p>
+    <img src="tutorial-img/a2-password.jpg" alt="Change password">
+  </div>
+</div>
+
+<div class="step wide admin">
+  <div>
+    <h3><span class="num">2</span>ગામ અને કુટુંબ ઉમેરો <span class="en">Add villages and clans</span></h3>
+    <p>ખાનામાં <b>દરેક લીટીમાં એક નામ</b> લખો. અંગ્રેજી નામ પણ જોઈએ તો અલ્પવિરામ પછી લખો: <code>ગોધર, Godhar</code>. પછી <b>+ ગામ ઉમેરો</b> દબાવો. ✏️ થી નામ સુધારી શકાય – જૂના જવાબો પણ નવા નામમાં જશે.
+      <span class="en">Type one name per line, with the English name after a comma if wanted, then press + Add village. ✏️ renames a village or clan, and old responses move to the new name.</span></p>
+    <img src="tutorial-img/a3-villages.jpg" alt="Villages and clans">
+  </div>
+</div>
+
+<div class="step wide admin">
+  <div>
+    <h3><span class="num">3</span>સ્ટાફના લોગિન બનાવો <span class="en">Create staff logins</span></h3>
+    <ul>
+      <li><b>સ્ટાફ</b> → <b>+ સ્ટાફ ઉમેરો</b>: નામ, વપરાશકર્તા નામ (અંગ્રેજી નાના અક્ષર, જગ્યા વગર, જેમ કે <code>meena</code>), પાસવર્ડ (ઓછામાં ઓછા 6 અક્ષર), ભૂમિકા.<span class="en">Staff → + Add staff: name, username (small English letters, no spaces), a password of 6+ characters, and the role.</span></li>
+      <li><b>ભૂમિકા:</b> "સ્ટાફ" = ફક્ત ભરે. "એડમિન" = બધું સંભાળે. એડમિન ઓછા રાખો.<span class="en">Role: Staff only fills surveys; Admin manages everything. Keep admins few.</span></li>
+      <li><b>પાસવર્ડ ભૂલાય તો:</b> ✏️ દબાવી "નવો પાસવર્ડ" લખો અને સાચવો.<span class="en">Forgotten password: press ✏️, type a new password and Save.</span></li>
+      <li><b>કોઈ સંસ્થા છોડે તો:</b> ✏️ → <b>"લોગિન ચાલુ"</b> ની નિશાની કાઢો. તેમના જૂના જવાબ સચવાઈ રહેશે.<span class="en">When someone leaves: ✏️ → untick "Login enabled". Their past responses stay.</span></li>
+    </ul>
+    <img src="tutorial-img/a4-staff.jpg" alt="Add staff">
+  </div>
+</div>
+
+<div class="step wide admin">
+  <div>
+    <h3><span class="num">4</span>નવો સર્વે બનાવો <span class="en">Create a survey</span></h3>
+    <ol>
+      <li><b>સર્વે</b> → <b>+ નવો સર્વે</b>.<span class="en">Surveys → + New survey.</span></li>
+      <li><b>પ્રકાર પસંદ કરો:</b> 👨‍👩‍👧 <b>કુટુંબ / અટકની માહિતી</b> (દરેક ઘર માટે અલગ જવાબ) અથવા 🏘️ <b>ગામની માહિતી</b> (આખા ગામ માટે એક જવાબ).<span class="en">Choose the type: family / clan data (one response per family) or village data (one response per village).</span></li>
+      <li>નામ લખો. અંગ્રેજી નામ ઇચ્છા પ્રમાણે.<span class="en">Type the name; the English name is optional.</span></li>
+      <li><b>+ પ્રશ્ન ઉમેરો</b> થી પ્રશ્નો ઉમેરો, પ્રકાર પસંદ કરો, જરૂર હોય તો "ફરજિયાત" ટિક કરો. ↑ ↓ થી ક્રમ બદલો.<span class="en">Add questions with + Add question, choose each type, tick Required where needed, and reorder with ↑ ↓.</span></li>
+      <li>અમુક ગામો માટે જ હોય તો "કયા ગામો માટે?" માં ટિક કરો. પછી <b>💾 સાચવો</b>.<span class="en">Tick villages if the survey is only for some of them, then press 💾 Save.</span></li>
+    </ol>
+    <img src="tutorial-img/a5-builder.jpg" alt="Survey builder">
+  </div>
+</div>
+
+<div class="step wide admin">
+  <div>
+    <h3><span class="num">5</span>AI થી પ્રશ્નો બનાવો <span class="en">Write questions with AI</span></h3>
+    <ol>
+      <li>સર્વે બનાવતી વખતે <b>✨ AI થી પ્રશ્નો</b> દબાવો, વિષય લખો (જેમ કે "આરોગ્ય અને આયુષ્માન કાર્ડ").<span class="en">In the survey editor press ✨ Questions with AI and type the topic.</span></li>
+      <li><b>📋 સૂચના કૉપી કરો</b> → ChatGPT / Gemini / Claude ખોલી ત્યાં પેસ્ટ કરો.<span class="en">Press 📋 Copy instruction, open ChatGPT / Gemini / Claude and paste it there.</span></li>
+      <li>AI નો આખો જવાબ કૉપી કરી ખાનું 3 માં પેસ્ટ કરો → <b>આ પ્રશ્નો સર્વેમાં ઉમેરો</b>.<span class="en">Copy the AI's whole reply, paste it in box 3 and press "Add these questions to the survey".</span></li>
+      <li>સાચવતાં પહેલાં બધા પ્રશ્નો <b>વાંચીને તપાસો</b>.<span class="en">Read and check every question before saving.</span></li>
+    </ol>
+    <img src="tutorial-img/a6-ai.jpg" alt="AI questions">
+  </div>
+</div>
+
+<div class="step wide admin">
+  <div>
+    <h3><span class="num">6</span>વિશ્લેષણ <span class="en">Analytics</span></h3>
+    <p>સર્વે, ગામ, કુટુંબ અને તારીખ પ્રમાણે ફિલ્ટર કરો. ગામ પ્રમાણે, કુટુંબ પ્રમાણે, દિવસ પ્રમાણે અને સ્ટાફ પ્રમાણે જવાબો દેખાય છે. નીચે દરેક પ્રશ્નનો ચાર્ટ અને <b>"સરખામણી"</b> કોષ્ટક (જેમ કે રેશન કાર્ડ × ગામ) છે. ચાર્ટ પર આંગળી/માઉસ મૂકો એટલે ચોક્કસ આંકડો દેખાય.
+      <span class="en">Filter by survey, village, clan and date. You see responses by village, clan, day and staff member, a chart per question, and a "Compare by" table (e.g. ration card × village). Hover or tap a chart for exact numbers.</span></p>
+    <img src="tutorial-img/a9-analytics.jpg" alt="Analytics">
+  </div>
+</div>
+
+<div class="step wide admin">
+  <div>
+    <h3><span class="num">7</span>Google Sheets માં ડેટા મૂકો <span class="en">Put data into Google Sheets</span></h3>
+    <ol>
+      <li><b>નિકાસ (Sheets)</b> ખોલો, <b>સર્વે</b> પસંદ કરો.<span class="en">Open Export (Sheets) and choose the survey.</span></li>
+      <li><b>કોષ્ટકની રચના:</b> "દરેક કુટુંબની એક હરોળ" (વાંચવા સહેલું) અથવા "દરેક જવાબની એક હરોળ" (Pivot table માટે).<span class="en">Layout: "one row per family" (easy to read) or "one row per answer" (for pivot tables).</span></li>
+      <li><b>📋 Google Sheets માટે કૉપી કરો</b> દબાવો → Google Sheet માં <b>A1</b> ખાનું દબાવી <b>Ctrl+V</b> (Mac: ⌘V).<span class="en">Press 📋 Copy for Google Sheets, click cell A1 in the Google Sheet and press Ctrl+V (⌘V on a Mac).</span></li>
+      <li>આગલી વાર "ફક્ત નવા જવાબો" ટિક રાખો – નવા જવાબો મથાળાં વગર છેલ્લી હરોળ નીચે પેસ્ટ કરો.<span class="en">Next time keep "Only new responses" ticked and paste below the last row, without the header.</span></li>
+      <li>દરેક સર્વે માટે <b>અલગ શીટ ટેબ</b> રાખો.<span class="en">Keep one sheet tab per survey.</span></li>
+    </ol>
+    <div class="tip">ℹ️ "ફક્ત નવા જવાબો" ની યાદ <b>દરેક ફોન/કમ્પ્યુટરમાં અલગ</b> રહે છે. તેથી Sheets માં કૉપી કરવાનું કામ <b>એક જ વ્યક્તિ, એક જ કમ્પ્યુટર</b> થી કરો – નહીં તો હરોળો બેવડી કે ખૂટતી થઈ શકે.
+      <span class="en">"Only new responses" is remembered separately on each device. Let one person copy to Sheets from one computer, or rows may be doubled or missing.</span></div>
+    <img src="tutorial-img/a7-export.jpg" alt="Export page">
+  </div>
+</div>
+
+<!-- ================= PART C: NOTES ================= -->
+<div class="part admin pb">
+  <h2>ભાગ ગ · એડમિન માટે જરૂરી નોંધ <span class="en">Part C · Important notes for admins</span></h2>
+</div>
+
+<div class="warn">
+  <h3>🛑 નોંધ 1: જવાબોની ગણતરી મેળ ન ખાય ત્યાં સુધી સર્વે કાઢશો નહીં <span class="en">Note 1: Never delete a survey until the totals match</span></h3>
+  <p>સર્વે કાઢી નાખવાથી તેના <b>બધા જવાબો કાયમ માટે ભૂંસાઈ જાય છે</b> – પાછા લાવી શકાતા નથી. જગ્યા ખાલી કરવા જૂનો સર્વે કાઢવો હોય, તો પહેલાં નીચે પ્રમાણે <b>ગણતરી મેળવો</b>:
+    <span class="en">Deleting a survey deletes all its responses for good; they can't be brought back. Before deleting an old survey, match the totals like this:</span></p>
+  <ol>
+    <li><b>એપમાં કુલ:</b> <b>સર્વે</b> પાનામાં સર્વેના કાર્ડ પર <b>✅ N જવાબો</b> લખેલું હોય છે.<span class="en">Total in the app: the survey's card on the Surveys page shows "✅ N responses".</span></li>
+    <li><b>Sheet માં કુલ:</b> એ સર્વેની Google Sheet ના કોઈ ખાલી ખાનામાં લખો: <code>=COUNTUNIQUE(B2:B)</code> (કૉલમ B = Response ID). બંને રચનામાં ચાલે છે.<span class="en">Total in the Sheet: in an empty cell of that survey's sheet type =COUNTUNIQUE(B2:B). Column B is the Response ID, so this works for both layouts.</span></li>
+    <li><b>બંને સંખ્યા બરાબર સરખી</b> હોવી જોઈએ.<span class="en">The two numbers must be exactly the same.</span></li>
+    <li><b>મેળ ન ખાય તો સર્વે કાઢશો નહીં.</b> નિકાસ પાનામાં "ફક્ત નવા જવાબો" ની નિશાની કાઢો, બધા જવાબો <b>નવી ખાલી શીટ ટેબ</b>માં ફરી પેસ્ટ કરો અને ફરી ગણો.<span class="en">If they don't match, do NOT delete. On the Export page untick "Only new responses", paste everything into a new empty sheet tab and count again.</span></li>
+    <li>સલામતી માટે <b>નિકાસ</b> પાનાના નીચેથી <b>⬇ બેકઅપ ફાઇલ</b> પણ ડાઉનલોડ કરી રાખો.<span class="en">For safety, also download a backup file at the bottom of the Export page.</span></li>
+    <li>પછી જ 🗑 દબાવો. એપ પણ <b>સંખ્યા ટાઇપ કરાવશે</b> – સાચી સંખ્યા લખ્યા વગર કાઢવાનું બટન ચાલુ નહીં થાય.<span class="en">Only then press 🗑. The app also asks you to type the number; the delete button stays locked until it matches.</span></li>
+  </ol>
+  <img src="tutorial-img/a8-delete.jpg" alt="Delete survey check" style="max-height:62mm;width:auto;max-width:100%;display:block;margin:6px auto 0;border-radius:10px;border:1px solid #d8d2c4">
+</div>
+
+<div class="note">
+  <h3>📒 ગણતરીની નોંધપોથી <span class="en">Count register</span></h3>
+  <p class="small">દર મહિને (અને કોઈ પણ સર્વે કાઢતાં પહેલાં) આ કોષ્ટક ભરો. છાપીને ફાઇલમાં રાખો.
+    <span class="en">Fill this in every month, and before deleting any survey. Print it and keep it in a file.</span></p>
+  <table>
+    <tr><th style="width:15%">તારીખ<span class="en">Date</span></th><th>સર્વેનું નામ<span class="en">Survey name</span></th><th style="width:13%">એપમાં કુલ<span class="en">App total</span></th><th style="width:13%">Sheet માં કુલ<span class="en">Sheet total</span></th><th style="width:11%">મેળ? ✔/✘<span class="en">Match?</span></th><th style="width:17%">તપાસનાર<span class="en">Checked by</span></th></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+</div>
+
+<div class="warn pb">
+  <h3>🔐 નોંધ 2: વપરાશકર્તા નામ અને પાસવર્ડ સલામત જગ્યાએ નોંધી રાખો <span class="en">Note 2: Keep a safe record of usernames and passwords</span></h3>
+  <ul>
+    <li><b>એપમાં "પાસવર્ડ ભૂલી ગયા" બટન નથી.</b> સ્ટાફનો પાસવર્ડ એડમિન બદલી શકે છે, પણ <b>એડમિન પોતે પાસવર્ડ ભૂલી જાય તો કોઈ એડમિન પાનાં ખોલી શકશે નહીં.</b>
+      <span class="en">There is no "forgot password" button. An admin can reset staff passwords, but if the only admin forgets their own password, nobody can open the admin pages.</span></li>
+    <li>તેથી <b>ઓછામાં ઓછા બે એડમિન લોગિન</b> બનાવો (જેમ કે તમારું અને સંસ્થાના બીજા જવાબદાર વ્યક્તિનું).<span class="en">So create at least two admin logins, for example yours and another responsible person's.</span></li>
+    <li>બધા <b>વપરાશકર્તા નામ અને પાસવર્ડ</b> એક સલામત જગ્યાએ નોંધો: Google Password Manager / Bitwarden જેવા પાસવર્ડ મેનેજરમાં, અથવા કાગળ પર લખી <b>તાળાવાળા કબાટ</b>માં.
+      <span class="en">Record all usernames and passwords in one safe place: a password manager such as Google Password Manager or Bitwarden, or on paper in a locked cupboard.</span></li>
+    <li>પાસવર્ડ <b>WhatsApp ગ્રુપમાં, દીવાલ પર, કે બધાને દેખાતી Google Sheet માં ન લખો.</b> સ્ટાફને પાસવર્ડ <b>રૂબરૂ અથવા ખાનગી મેસેજથી</b> આપો.
+      <span class="en">Never post passwords in a WhatsApp group, on a wall, or in a shared Google Sheet. Give each staff member their password in person or by private message.</span></li>
+    <li>કોઈ પાસવર્ડ બીજાને ખબર પડી ગયો હોય તો <b>તરત બદલો</b> અને નોંધ સુધારો. કોઈ સંસ્થા છોડે ત્યારે તેમનું લોગિન બંધ કરો.
+      <span class="en">If a password may be known to others, change it at once and update the record. When someone leaves, turn their login off.</span></li>
+    <li>વેબસાઇટ (Cloudflare) અને GitHub ના એકાઉન્ટના લોગિન પણ આ જ સલામત જગ્યાએ રાખો – એના વગર વેબસાઇટ બદલી શકાતી નથી.
+      <span class="en">Keep the Cloudflare and GitHub account logins in the same safe place too. Without them the website can't be changed.</span></li>
+  </ul>
+</div>
+
+<div class="note">
+  <h3>📒 લોગિનની નોંધપોથી <span class="en">Login register</span></h3>
+  <p class="small">આ પાનું ભરીને <b>તાળાવાળી જગ્યાએ</b> રાખો (અથવા પાસવર્ડ મેનેજરમાં આ જ વિગત રાખો). પાસવર્ડ બદલો ત્યારે અહીં પણ સુધારો.
+    <span class="en">Fill in this page and keep it locked away (or keep the same details in a password manager). Update it whenever a password changes.</span></p>
+  <table>
+    <tr><th style="width:18%">નામ<span class="en">Name</span></th><th style="width:15%">વપરાશકર્તા નામ<span class="en">Username</span></th><th style="width:17%">પાસવર્ડ<span class="en">Password</span></th><th style="width:10%">ભૂમિકા<span class="en">Role</span></th><th style="width:14%">મોબાઇલ<span class="en">Mobile</span></th><th style="width:13%">બનાવ્યું<span class="en">Created</span></th><th style="width:13%">પાસવર્ડ બદલ્યો<span class="en">Changed</span></th></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+</div>
+
+<div class="tip">
+  <p class="big">🗓️ એડમિનનું નિયમિત કામ <span class="en" style="display:inline">Admin routine</span></p>
+  <ul>
+    <li><b>દર અઠવાડિયે:</b> નવા જવાબો Google Sheets માં કૉપી કરો.<span class="en">Every week: copy new responses into Google Sheets.</span></li>
+    <li><b>દર મહિને:</b> ⬇ બેકઅપ ફાઇલ ડાઉનલોડ કરી સલામત જગ્યાએ રાખો, અને ગણતરીની નોંધપોથી ભરો.<span class="en">Every month: download a backup file, keep it safe, and fill in the count register.</span></li>
+    <li><b>સર્વે પૂરો થાય ત્યારે:</b> સર્વેના કાર્ડ પર <b>બંધ કરો</b> દબાવો (કાઢવાની જરૂર નથી – જવાબો સચવાઈ રહેશે). જવાબો ઘણા વધી જાય (આશરે 15,000 થી વધુ), ત્યારે જ ગણતરી મેળવીને જૂના સર્વે કાઢો.<span class="en">When a survey is finished: press Close on its card; there's no need to delete it, and the responses stay. Only delete old surveys, after matching the totals, once there are many responses in total (about 15,000 or more).</span></li>
+  </ul>
+</div>
+
+</body>
+</html>

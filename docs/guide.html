@@ -58,17 +58,17 @@
     <li>Manage villages, clans and staff logins</li>
     <li>See everyone's responses and the full analytics</li>
     <li>Delete surveys and responses</li>
-    <li>Send data files to set up new phones</li></ul></div>
+    <li>Download a backup of all data</li></ul></div>
 </div>
-<div class="note"><b>No server, no cost.</b> The site is a set of plain files. Data is saved <b>inside each phone's browser</b>, and you move it into Google Sheets by <b>copy &amp; paste</b> from the Export page. A direct Google Sheets link (Apps Script) is also possible, but it is optional.</div>
+<div class="note"><b>One shared database, free.</b> The website and its database both run on Cloudflare's free plan. Logins, surveys, villages, clans and responses are kept in <b>one place</b>, so every phone, computer and browser sees the same data. You move results into Google Sheets by <b>copy &amp; paste</b> from the Export page.</div>
 
 <h2>2. First start</h2>
 <ol class="steps">
-  <li>Open the site and sign in as <code>admin</code> / <code>admin123</code>. <b>Change this password straight away</b> (tap your name at the top right → Change password).</li>
+  <li>Open the site and sign in as <code>admin</code> / <code>admin123</code>. A red bar reminds you to <b>change this password straight away</b>: click it, or tap your name at the top right → Change password. The link is public, so anyone could try the default password.</li>
   <li><b>Villages &amp; Clans:</b> add one per line. To add the English name too, write it after a comma: <span class="gu">ગોધર</span>, Godhar.</li>
   <li><b>Staff:</b> create a login for each staff member (username, password of at least 6 characters, role, mobile).</li>
   <li><b>Surveys:</b> create your first survey (see section 3).</li>
-  <li>Give staff the link. On each phone: browser menu → <b>Add to Home screen</b>, so it opens like an app.</li>
+  <li>Give staff the link and their login. They can sign in from <b>any phone or computer</b> and will see the same surveys. On a phone: browser menu → <b>Add to Home screen</b>, so it opens like an app.</li>
 </ol>
 
 <h2>3. Creating a survey</h2>
@@ -100,7 +100,8 @@
   <li><b>Fill survey</b> → choose the survey → choose the village (and clan) → answer → <b>Submit</b>.</li>
   <li>Missing required answers are highlighted, and the form scrolls to the first one.</li>
   <li>Switching language in the middle of a form <b>keeps everything already typed</b>.</li>
-  <li><b>No internet?</b> The app still opens (after it has been opened once with internet) and saves responses on the phone. The orange pill at the top shows how many are waiting. If the Google Sheets link is turned on, they are sent automatically when the signal returns.</li>
+  <li><b>No internet?</b> Keep filling. The app still opens (after it has been opened once with internet) and shows the surveys from the last time it was online. Responses wait on the phone, and the orange pill at the top shows how many. They are <b>sent to the server automatically</b> when the signal returns, or straight away if you tap the pill.</li>
+  <li>Don't clear the browser's data while responses are still waiting. Until they are sent, they exist only on that phone.</li>
 </ul>
 
 <h2>5. Responses and analytics</h2>
@@ -130,43 +131,47 @@
 </ol>
 <div class="note">Tip: keep one Google Sheet tab per survey. Text that starts with = + − @ is pasted as plain text, so a typed answer can never act as a formula.</div>
 
-<h2>7. Moving data between phones (data files)</h2>
-<p>Because data lives on each phone, the admin collects it with <b>data files</b>:</p>
+<h2>7. Backups and old data (Export page, admin)</h2>
 <ul>
-  <li><b>Staff → admin:</b> on the Export page, a staff member taps <b>⬇ Download data file</b> and sends it (e.g. by WhatsApp). The admin taps <b>⬆ Load a data file</b>, and the responses are merged in. Loading the same file twice does not create duplicates.</li>
-  <li><b>Admin → new phone:</b> the admin downloads a file with <b>surveys, villages, clans and staff logins</b>, without responses. On the new phone, the login screen has <b>📂 Set up this phone from a data file</b>. The staff member then signs in with their own login.</li>
-  <li>Data files contain staff logins (passwords only in scrambled form) and survey answers. <b>Share them only within the team.</b></li>
+  <li>There is nothing to collect from staff phones: every response goes straight to the shared database.</li>
+  <li><b>⬇ Download backup file</b> saves everything (surveys, villages, clans, logins and responses) in one file. Do this now and then, and keep the file somewhere safe.</li>
+  <li><b>⬆ Add a data file to the server</b> loads a backup back in. Nothing is added twice, and existing logins on the server are never overwritten by a file.</li>
+  <li><b>Data from before the server:</b> if a browser still holds data from the old "saved on this device" version, open the site in that browser and sign in as admin. The Export page then shows <b>☁️ Send this data to the server</b>.</li>
+  <li>Backup files contain staff logins (passwords only in scrambled form) and survey answers. <b>Keep them private.</b></li>
 </ul>
-<div class="note"><b>Make it a habit:</b> staff send their data file at the end of every field day. It is both the collection step and the backup. If a phone is lost or reset, only data not yet sent is lost.</div>
 
 <h2>8. Gujarati and English</h2>
 <ul>
-  <li>The 🌐 button at the top switches the whole app. The choice is remembered on that phone.</li>
+  <li>The 🌐 button at the top switches the whole app. Each phone remembers its own choice.</li>
   <li>Survey names, questions, options, villages, clans and staff names can each have an English version. Where none is entered, the Gujarati text is shown.</li>
   <li>All saved answers stay in Gujarati, so reports never split one answer into two languages.</li>
 </ul>
 
 <h2>9. How the code is organised</h2>
-<p class="small muted">Plain HTML, CSS and JavaScript with no build step and no outside libraries. You edit a file, upload it, and it is live.</p>
+<p class="small muted">Plain HTML, CSS and JavaScript with no build step and no outside libraries. You edit a file, push it to GitHub, and Cloudflare puts it live.</p>
 <table>
   <tr><th style="width:28%">File</th><th>What it does</th></tr>
   <tr><td><code>index.html</code></td><td>The page frame. Loads every file below. Holds the <code>?v=</code> version numbers.</td></tr>
-  <tr><td><code>js/config.js</code></td><td>Settings: organisation name, default language, optional Google Apps Script link (<code>API_URL</code>).</td></tr>
+  <tr><td><code>js/config.js</code></td><td>Settings: organisation name, default language, and where data is kept (<code>API_URL</code>: <code>'/api'</code> = the shared database).</td></tr>
   <tr><td><code>js/i18n.js</code></td><td>Every Gujarati and English text in the app, plus language helpers.</td></tr>
-  <tr><td><code>js/api.js</code></td><td>Data layer: on-phone storage (IndexedDB), the optional Google link, the offline queue and login checks.</td></tr>
+  <tr><td><code>js/api.js</code></td><td>Talks to the server, keeps the offline queue of waiting responses, and still has the old on-device mode.</td></tr>
   <tr><td><code>js/app.js</code></td><td>All screens: login, home, survey editor, fill form, responses, villages &amp; clans, staff.</td></tr>
   <tr><td><code>js/ai.js</code></td><td>Builds the AI prompt and turns the pasted AI answer into questions.</td></tr>
   <tr><td><code>js/analytics.js</code></td><td>The analytics screen and its charts (drawn in plain HTML/SVG).</td></tr>
-  <tr><td><code>js/export.js</code></td><td>The Export page: Google Sheets copy, CSV and data files.</td></tr>
+  <tr><td><code>js/export.js</code></td><td>The Export page: Google Sheets copy, CSV, backup files and moving old data.</td></tr>
   <tr><td><code>css/style.css</code></td><td>Look and layout, phone-first.</td></tr>
   <tr><td><code>sw.js</code>, <code>manifest.json</code>, <code>icons/</code></td><td>Offline copy of the app, and the "install as app" icon.</td></tr>
-  <tr><td><code>apps-script/Code.gs</code></td><td>Optional: the Google Sheets backend, if a direct link is wanted later.</td></tr>
+  <tr><td><code>worker/core.js</code></td><td><b>The shared database logic</b>: logins, password checks, surveys, responses, backups. Every request is checked here.</td></tr>
+  <tr><td><code>worker/index.js</code></td><td>The Cloudflare Worker: serves the website and stores the data in a Durable Object (SQLite).</td></tr>
+  <tr><td><code>wrangler.jsonc</code>, <code>.assetsignore</code></td><td>Cloudflare settings, and the list of files not put online.</td></tr>
+  <tr><td><code>dev/server.mjs</code></td><td>Local test copy: <code>node dev/server.mjs</code>, then open localhost:8765. Its data is kept in <code>dev/data.json</code>.</td></tr>
+  <tr><td><code>apps-script/Code.gs</code></td><td>Optional alternative: a Google Sheets backend.</td></tr>
 </table>
 
 <h2>10. Review before release: what was checked and fixed</h2>
 <table>
   <tr><th style="width:34%">Problem found</th><th>Fix</th></tr>
-  <tr><td>Browser storage (localStorage) holds only about 5 MB, enough for a few thousand responses. When full, saving would fail.</td><td>Moved to <b>IndexedDB</b> (hundreds of MB). Existing data moves over automatically (tested with your data). If saving ever fails, a clear message appears.</td></tr>
+  <tr><td>(Old on-device mode) Browser storage (localStorage) holds only about 5 MB, enough for a few thousand responses. When full, saving would fail.</td><td>Moved to <b>IndexedDB</b> (hundreds of MB). Existing data moves over automatically (tested with your data). If saving ever fails, a clear message appears.</td></tr>
   <tr><td>The app needed internet to open, so it was useless in a village with no signal.</td><td>Added an <b>offline copy</b> (service worker). Tested by switching the server off: the app opened and saved a response.</td></tr>
   <tr><td>A tampered data file could inject harmful code through its ids.</td><td>Ids are now checked when saving, submitting and loading files. Bad records are skipped.</td></tr>
   <tr><td>A CSV answer starting with "=" could act as a spreadsheet formula.</td><td>Such text is now saved as plain text (already done for the copy to Sheets).</td></tr>
@@ -174,31 +179,33 @@
   <tr><td>A closed survey could still be opened and filled from an old link.</td><td>Closed surveys now show a "survey is closed" message.</td></tr>
   <tr><td>Old login sessions piled up forever.</td><td>Sessions older than 30 days are removed.</td></tr>
   <tr><td>The responses table silently showed only 500 rows.</td><td>It now says so and points to the CSV for all rows.</td></tr>
+  <tr><td><b>Each browser had its own separate data and logins</b>, so another phone or browser started empty with only the default admin login.</td><td><b>One shared database on Cloudflare.</b> Tested with two separate clients: a login made in one worked in the other, and responses appeared in both. Offline responses were sent after reconnecting.</td></tr>
+  <tr><td>Changing a password gave a confusing "wrong username or password" message at the bottom of the screen.</td><td>Clear messages inside the form, a "type it again" box and a show-password option.</td></tr>
+  <tr><td>Anyone could keep guessing passwords.</td><td>A login locks for 10 minutes after 8 wrong passwords. Changing a password signs that person out on their other devices.</td></tr>
 </table>
-<div class="note ok">After the fixes, every screen was opened in both languages with no errors, the offline test passed, and your existing surveys and response were kept.</div>
+<div class="note ok">After the fixes, every screen was opened in both languages with no errors, the offline tests passed, and your existing surveys and response were kept.</div>
 
-<h2>11. Putting it online</h2>
-<h3>Option A: GitHub Pages (recommended if you are using git)</h3>
+<h2>11. Putting it online (Cloudflare)</h2>
 <ol class="steps">
-  <li>Create a repository on GitHub (it can be private if you have a paid plan; public repos are free for Pages).</li>
-  <li>Push the project folder. The <code>.gitignore</code> already keeps out data files, CSVs and local settings.</li>
-  <li>In the repository: <b>Settings → Pages → Deploy from branch → main / (root)</b>. After a minute you get a link such as <code>https://&lt;name&gt;.github.io/&lt;repo&gt;/</code>.</li>
+  <li>Push the project to GitHub. The <code>.gitignore</code> keeps out data files, CSVs and local settings.</li>
+  <li>In the Cloudflare dashboard: <b>Workers &amp; Pages → Create → connect the GitHub repository</b>. Leave the build command empty and keep the deploy command <code>npx wrangler deploy</code>. The settings come from <code>wrangler.jsonc</code>.</li>
+  <li>In the project: <b>Domains</b> → switch on the <b>workers.dev</b> address. Your link looks like <code>https://survey-sarthi.&lt;account&gt;.workers.dev</code>. The <code>&lt;account&gt;</code> part can be changed under Workers &amp; Pages → Subdomain.</li>
+  <li>Sign in as <code>admin</code> / <code>admin123</code> and change the password at once.</li>
 </ol>
-<h3>Option B: Netlify Drop (no git needed)</h3>
-<p>Go to app.netlify.com/drop and drag the project folder onto the page. You get a link at once.</p>
+<p>After that, every <code>git push</code> updates the site within about a minute. The <b>data lives in Cloudflare, not in GitHub</b>, and a new deploy never erases it.</p>
 <h3>Every time you change something</h3>
 <ul>
-  <li>Raise <b>every</b> <code>?v=</code> number in <code>index.html</code> (including <code>sw.js?v=</code>), e.g. 6 → 7. Otherwise phones keep the old copy.</li>
-  <li>If you add a new <code>.js</code> file, also add it to the <code>FILES</code> list in <code>sw.js</code>.</li>
+  <li>Raise <b>every</b> <code>?v=</code> number in <code>index.html</code> (including <code>sw.js?v=</code>), e.g. 9 → 10. Otherwise phones keep the old copy.</li>
+  <li>If you add a new <code>.js</code> file for the website, also add it to the <code>FILES</code> list in <code>sw.js</code>.</li>
 </ul>
-<div class="note">The offline feature works only on <b>https</b> links (GitHub Pages and Netlify are https) or on localhost.</div>
+<div class="note">Plain hosts such as GitHub Pages or Netlify Drop can show the website but can't run the shared database. Use Cloudflare.</div>
 
 <h2>12. Limits to keep in mind</h2>
 <ul>
-  <li><b>Data lives on each phone</b> until it is sent as a data file or pasted into Sheets. A lost or reset phone loses unsent responses, so send files daily.</li>
-  <li><b>iPhone / Safari</b> may delete a site's saved data if the site isn't opened for about 7 days. Installing it to the Home screen avoids this.</li>
-  <li>The login protects against casual use of a shared phone, but someone who has the unlocked phone and technical skill could read the stored data. <b>Keep phones locked with a PIN.</b></li>
-  <li>A response deleted by the admin comes back if an older data file that still contains it is loaded again.</li>
+  <li><b>Responses waiting offline</b> exist only on that phone until the signal returns. A lost or reset phone loses only responses that were never sent.</li>
+  <li>Staff need internet the first time they sign in on a phone. After that they stay signed in for 30 days, even offline.</li>
+  <li>Cloudflare's free plan allows about 100,000 requests a day and 5 GB of data, which is far more than a team of field staff needs.</li>
+  <li>A response deleted by the admin comes back if an older backup file that still contains it is loaded again.</li>
   <li>Analytics run inside the browser and stay quick up to roughly 20,000–30,000 responses.</li>
 </ul>
 

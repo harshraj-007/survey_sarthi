@@ -115,6 +115,12 @@ const I18N = {
     localMode: 'ડેટા આ ઉપકરણમાં સચવાય છે. Google Sheets માં મૂકવા "નિકાસ" વિભાગ વાપરો.',
     firstLogin: 'પહેલી વાર: admin / admin123 (પછી પાસવર્ડ બદલો)',
     e_LOCKED: 'ઘણી વાર ખોટો પાસવર્ડ. 10 મિનિટ પછી ફરી પ્રયાસ કરો.', e_SERVER: 'સર્વરમાં ભૂલ. થોડી વાર પછી ફરી પ્રયાસ કરો.',
+    delSurveyTitle: 'સર્વે કાઢી નાખો', delSurveyCount: 'આ સર્વેમાં સર્વર પર <b>{n}</b> જવાબ છે.',
+    delSurveyWarn: '⚠️ સર્વે કાઢવાથી તેના બધા જવાબ કાયમ માટે ભૂંસાઈ જશે – પાછા નહીં આવે. પહેલાં તપાસો:',
+    delSurveyStep1: 'નિકાસ પાનેથી આ સર્વેના બધા જવાબ Google Sheet માં કૉપી થયા છે.',
+    delSurveyStep2: 'Google Sheet ના ખાલી ખાનામાં <code>=COUNTUNIQUE(B2:B)</code> લખો – જવાબ બરાબર <b>{n}</b> આવવો જોઈએ.',
+    delSurveyStep3: 'સંખ્યા મેળ ન ખાય તો સર્વે <b>કાઢશો નહીં</b> – પહેલાં ખૂટતા જવાબ ફરી કૉપી કરો.',
+    delSurveyType: 'Sheet ની સંખ્યા {n} સાથે મેળ ખાય છે? ખાતરી માટે અહીં {n} લખો', delSurveyBtn: 'કાયમ માટે કાઢી નાખો',
     defaultPwWarn: '⚠️ તમે હજી શરૂઆતનો પાસવર્ડ (admin123) વાપરો છો – કોઈ પણ લોગિન કરી શકે. અહીં ક્લિક કરીને હમણાં બદલો.',
     backupTitle: 'બેકઅપ અને જૂનો ડેટા', backupSub: 'બધો ડેટા હવે સર્વર પર એક જગ્યાએ સચવાય છે. સલામતી માટે ક્યારેક બેકઅપ ફાઇલ ડાઉનલોડ કરો.',
     downloadBackup: '⬇ બેકઅપ ફાઇલ ડાઉનલોડ કરો', restoreBackup: '⬆ ડેટા ફાઇલ સર્વર પર ઉમેરો',
@@ -228,6 +234,12 @@ const I18N = {
     localMode: 'Data is saved on this device. Use the Export section to put it into Google Sheets.',
     firstLogin: 'First time: admin / admin123 (then change the password)',
     e_LOCKED: 'Too many wrong passwords. Try again in 10 minutes.', e_SERVER: 'Server problem. Please try again in a moment.',
+    delSurveyTitle: 'Delete survey', delSurveyCount: 'This survey has <b>{n}</b> responses on the server.',
+    delSurveyWarn: '⚠️ Deleting a survey also deletes all its responses for good – they cannot be brought back. First check:',
+    delSurveyStep1: 'All responses of this survey are copied into your Google Sheet from the Export page.',
+    delSurveyStep2: 'In an empty cell of the Google Sheet, type <code>=COUNTUNIQUE(B2:B)</code> – the answer must be exactly <b>{n}</b>.',
+    delSurveyStep3: 'If the numbers do not match, <b>do not delete</b> – copy the missing responses first.',
+    delSurveyType: 'Does the Sheet match {n}? Type {n} here to confirm', delSurveyBtn: 'Delete for good',
     defaultPwWarn: '⚠️ You are still using the first password (admin123) – anyone could sign in. Click here to change it now.',
     backupTitle: 'Backup and old data', backupSub: 'All data is now kept in one place on the server. Download a backup file now and then, to be safe.',
     downloadBackup: '⬇ Download backup file', restoreBackup: '⬆ Add a data file to the server',
@@ -251,7 +263,7 @@ document.documentElement.lang = Lang.current;
 
 function t(key, vars) {
   let s = (I18N[Lang.current] && I18N[Lang.current][key]) ?? I18N.en[key] ?? key;
-  if (vars) for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
+  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(vars[k]);
   return s;
 }
 
